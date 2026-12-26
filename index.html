@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بازی جامع پرتغالی | Falar, Ler, Escrever (درس ۶ تا ۱)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --green: #009c3b;
+      --green-dark: #00732c;
+      --green-soft: #e6f7ed;
+      --yellow: #ffdf00;
+      --yellow-dark: #c9ae00;
+      --yellow-soft: #fff9d6;
+      --blue: #002776;
+      --blue-bright: #1d4ed8;
+      --blue-soft: #e8efff;
+      --coral: #ff5c39;
+      --coral-soft: #ffeae5;
+      --purple: #7c3aed;
+      --purple-soft: #f3e8ff;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 28px -10px rgba(0, 39, 118, 0.14);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0,156,59,0.09), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(255,223,0,0.16), transparent 32%),
+        radial-gradient(circle at 50% 96%, rgba(29,78,216,0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', 'Vazirmatn', sans-serif;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--green) 0%, #059669 55%, var(--yellow) 100%);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      box-shadow: 0 6px 14px rgba(0,156,59,0.28);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--blue);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+      white-space: nowrap;
+    }
+    .hud-xp { background: var(--yellow-soft); border-color: #f4d03f; color: #7c5e00; }
+    .hud-streak { background: var(--coral-soft); border-color: #ffc2b5; color: #b82d12; }
+    .hud-hearts { background: #fff0f3; border-color: #fecdd3; color: #be123c; }
+    .hud-level { background: var(--blue-soft); border-color: #bfdbfe; color: var(--blue); }
+    .sound-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transition: transform .15s, background .15s;
+    }
+    .sound-btn:hover { transform: scale(1.06); background: #f8fafc; }
+
+    /* Nav Tabs */
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-wrap::-webkit-scrollbar { display: none; }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      min-width: max-content;
+    }
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .18s ease;
+    }
+    .nav-tab:hover { background: #eef2ff; color: var(--blue); }
+    .nav-tab.active {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(0,39,118,0.22);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .view { display: none; animation: fadeUp .25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Unit Order Ribbon (6 -> 1) */
+    .unit-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    }
+    .unit-ribbon-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .unit-pill {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all .16s ease;
+    }
+    .unit-pill:hover { border-color: var(--green); color: var(--green-dark); }
+    .unit-pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0,156,59,0.25);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(125deg, #002776 0%, #0f4c81 48%, #009c3b 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.3fr .9fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,223,0,0.26) 0%, transparent 70%);
+      left: -40px;
+      top: -60px;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,223,0,0.2);
+      border: 1px solid rgba(255,223,0,0.45);
+      color: #fff4a3;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 16px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: none;
+      border-radius: 13px;
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform .14s, box-shadow .14s, background .14s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-yellow {
+      background: var(--yellow);
+      color: #1e293b;
+      box-shadow: 0 6px 16px rgba(255,223,0,0.3);
+    }
+    .btn-yellow:hover { background: #ffe733; }
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(0,156,59,0.25);
+    }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-blue {
+      background: var(--blue-bright);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(29,78,216,0.24);
+    }
+    .btn-blue:hover { background: #1e40af; }
+    .btn-coral {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(255,92,57,0.25);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.32);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.24); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+
+    .hero-stats {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 18px;
+      padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+    .readiness-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .readiness-num { font-size: 28px; color: var(--yellow); }
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.24);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-track.light { background: #e2e8f0; }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--yellow), #4ade80);
+      transition: width .4s ease;
+    }
+    .progress-fill.green {
+      background: linear-gradient(90deg, var(--green), #34d399);
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .mini-stat {
+      background: rgba(0,0,0,0.16);
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+    .mini-stat strong { display: block; font-size: 17px; color: #fff; }
+    .mini-stat span { font-size: 11px; color: rgba(255,255,255,0.82); }
+
+    /* Unit Grid */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .unit-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .18s, box-shadow .18s;
+    }
+    .unit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .unit-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: var(--accent, var(--green));
+    }
+    .unit-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .unit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft, var(--green-soft));
+      color: var(--accent, var(--green-dark));
+    }
+    .unit-icon { font-size: 26px; }
+    .unit-title-pt { font-weight: 800; font-size: 16px; color: var(--text); }
+    .unit-title-fa { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .unit-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    /* Card Surface */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+      margin-bottom: 16px;
+    }
+
+    /* Sub Tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sub-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .sub-tab.active {
+      background: var(--blue-soft);
+      border-color: var(--blue-bright);
+      color: var(--blue);
+    }
+
+    /* Study Review Lists */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .vocab-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #fcfdff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .vocab-pt { font-size: 16px; font-weight: 800; color: var(--blue); }
+    .vocab-fa { font-size: 13.5px; color: var(--text); font-weight: 600; margin-top: 2px; }
+    .vocab-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .audio-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all .15s;
+    }
+    .audio-btn:hover { background: var(--green-soft); border-color: var(--green); }
+
+    .phrase-card {
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--coral);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .grammar-box {
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .grammar-box h4 {
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .grammar-box p, .grammar-box li { font-size: 13.5px; color: #1e293b; }
+    .grammar-box ul { padding-right: 18px; margin-top: 6px; }
+    .grammar-example {
+      margin-top: 8px;
+      background: #fff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    /* Flashcards */
+    .flash-stage {
+      max-width: 560px;
+      margin: 0 auto 18px;
+      perspective: 1100px;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 280px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .52s cubic-bezier(.22,1,.36,1);
+      cursor: pointer;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border);
+    }
+    .flash-front {
+      background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+      border-color: #bae6fd;
+    }
+    .flash-back {
+      background: linear-gradient(145deg, #002776 0%, #0f4c81 60%, #009c3b 100%);
+      color: #fff;
+      border-color: transparent;
+      transform: rotateY(180deg);
+    }
+    .flash-main {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 12px 0;
+    }
+    .flash-sub { font-size: 14px; opacity: 0.9; }
+    .flash-controls {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Sentence Builder */
+    .builder-box {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .builder-dropzone {
+      min-height: 76px;
+      border: 2px dashed #93c5fd;
+      background: #f8fbff;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      direction: ltr;
+      margin: 14px 0;
+      transition: background .15s, border-color .15s;
+    }
+    .builder-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      direction: ltr;
+      margin: 14px 0 18px;
+      min-height: 48px;
+    }
+    .word-tile {
+      border: 1.5px solid #cbd5e1;
+      border-bottom-width: 4px;
+      background: #fff;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .1s, background .12s, border-color .12s;
+    }
+    .word-tile:hover { background: var(--yellow-soft); border-color: var(--yellow-dark); transform: translateY(-1px); }
+    .word-tile.placed { background: var(--blue-soft); border-color: var(--blue-bright); color: var(--blue); }
+
+    /* Feedback Banner */
+    .feedback {
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-top: 12px;
+      display: none;
+    }
+    .feedback.show { display: block; animation: fadeUp .2s ease; }
+    .feedback.ok { background: var(--green-soft); border: 1px solid #86efac; color: #14532d; }
+    .feedback.bad { background: var(--coral-soft); border: 1px solid #fca5a5; color: #7f1d1d; }
+
+    /* Quiz Options */
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .opt-btn {
+      text-align: right;
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all .14s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--blue-bright); background: #f8fbff; }
+    .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; }
+    .opt-btn.wrong { background: var(--coral-soft); border-color: var(--coral); color: #7f1d1d; }
+    .opt-btn:disabled { cursor: default; opacity: 0.95; }
+
+    /* Stories */
+    .story-line {
+      border-bottom: 1px dashed var(--border);
+      padding: 10px 0;
+    }
+    .story-line:last-child { border-bottom: none; }
+    .story-pt { font-size: 15.5px; font-weight: 600; color: var(--text); }
+    .story-speaker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      margin-right: 6px;
+    }
+    .story-fa {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+      background: #f8fafc;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    /* Verb Table */
+    .table-wrap { overflow-x: auto; }
+    table.verb-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 13.5px;
+    }
+    table.verb-table th {
+      background: var(--blue);
+      color: #fff;
+      padding: 10px 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+    table.verb-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    table.verb-table tr:nth-child(even) td { background: #f8fafc; }
+    .verb-inf { font-weight: 900; color: var(--green-dark); }
+    .verb-irr-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--coral-soft);
+      color: #b82d12;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .verb-reg-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .25s ease;
+      z-index: 90;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.5);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.show { display: grid; }
+    .modal-card {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+      animation: fadeUp .2s ease;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .unit-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .unit-grid { grid-template-columns: 1fr; }
+      .vocab-grid { grid-template-columns: 1fr; }
+      .option-grid { grid-template-columns: 1fr; }
+      .flash-controls { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 21px; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" title="بازگشت به نقشه">
+        <div class="brand-logo">🇧🇷</div>
+        <div>
+          <div class="brand-title">Falar, Ler, Escrever — آرنای امتحان</div>
+          <div class="brand-sub">مرور معکوس از درس ۶ تا درس ۱ · ویژه نمره عالی</div>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div class="hud-pill hud-level" id="hudLevel">سطح ۱: مبتدی</div>
+        <div class="hud-pill hud-xp" id="hudXp">⭐ 0 XP</div>
+        <div class="hud-pill hud-streak" id="hudStreak">🔥 0</div>
+        <div class="hud-pill hud-hearts" id="hudHearts">❤️❤️❤️❤️❤️</div>
+        <button class="sound-btn" id="soundToggle" title="قطع/وصل صدا">🔊</button>
+      </div>
+    </div>
+    <div class="nav-wrap">
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="home">🗺️ نقشه مسیر</button>
+        <button class="nav-tab" data-tab="study">📖 مرور درس</button>
+        <button class="nav-tab" data-tab="flashcards">🃏 فلش‌کارت</button>
+        <button class="nav-tab" data-tab="builder">🧩 جمله‌سازی</button>
+        <button class="nav-tab" data-tab="stories">📚 داستان و تست</button>
+        <button class="nav-tab" data-tab="quiz">⚡ آزمون تستی</button>
+        <button class="nav-tab" data-tab="verbs">🔥 افعال بی‌قاعده و گذشته</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME / ROADMAP -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div>
+          <div class="hero-badge">🎯 برنامه ویژه آمادگی امتحان · اول درس ۶ بعد قبلی‌ها</div>
+          <h1>پرتغالی رو مثل یه بازی رنگارنگ فتح کن!</h1>
+          <p>
+            بر اساس سرفصل‌های کتاب <span class="ltr"><strong>Falar... Ler... Escrever... Português</strong></span> (واحدهای ۱ تا ۶).
+            همه تمرین‌ها از <strong>آخر به اول</strong> چیده شده تا اول مطالب سخت‌تر و امتحانی‌تر درس ۶، ۵ و ۴ کاملاً در ذهنت تثبیت بشه.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-yellow" id="btnStartU6Quiz">⚡ شروع سریع آزمون درس ۶</button>
+            <button class="btn btn-ghost" id="btnStartVerbs">🔥 تمرین گذشته ساده و بی‌قاعده‌ها</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="readiness-row">
+            <span>آمادگی امتحان</span>
+            <span class="readiness-num" id="readinessPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="readinessBar" style="width:0%"></div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong id="statFlash">0</strong><span>فلش‌کارت بلد</span></div>
+            <div class="mini-stat"><strong id="statSentences">0</strong><span>جمله ساخته</span></div>
+            <div class="mini-stat"><strong id="statQuizzes">0</strong><span>پاسخ درست</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>🗺️ مسیر معکوس درس‌ها (از درس ۶ به درس ۱)</h2>
+        <button class="btn btn-outline btn-sm" id="btnResetProgress">🔄 بازنشانی پیشرفت</button>
+      </div>
+      <div class="unit-grid" id="unitGrid"></div>
+
+      <div class="footer-note">
+        نکته: دکمه‌های 🔊 از صدای مرورگر برای تلفظ پرتغالی برزیلی (<span class="ltr">pt-BR</span>) استفاده می‌کنند. پیشرفت شما خودکار ذخیره می‌شود.
+      </div>
+    </section>
+
+    <!-- STUDY REVIEW -->
+    <section class="view" id="view-study">
+      <div class="unit-ribbon" id="studyUnitRibbon"></div>
+      <div class="card">
+        <div class="section-head" style="margin-bottom:8px;">
+          <div>
+            <h2 id="studyTitle">درس ۶</h2>
+            <div id="studySubtitle" style="font-size:13px;color:var(--muted);"></div>
+          </div>
+          <button class="btn btn-green btn-sm" id="studyToFlashBtn">🃏 مرور فلش‌کارت این درس</button>
+        </div>
+        <div class="sub-tabs" id="studySubTabs">
+          <button class="sub-tab active" data-sub="vocab">واژگان کلیدی</button>
+          <button class="sub-tab" data-sub="phrases">جملات، ترکیبات و اصطلاحات</button>
+          <button class="sub-tab" data-sub="grammar">نکات گرامری امتحانی</button>
+        </div>
+        <div id="studyContent"></div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="view" id="view-flashcards">
+      <div class="unit-ribbon" id="flashUnitRibbon"></div>
+      <div class="card" style="padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:12.5px;font-weight:700;color:var(--muted);">فیلتر:</span>
+            <button class="sub-tab active" data-fcat="all">همه</button>
+            <button class="sub-tab" data-fcat="vocab">واژگان</button>
+            <button class="sub-tab" data-fcat="phrase">اصطلاحات و جملات</button>
+            <button class="sub-tab" data-fcat="verb">افعال و صرف</button>
+            <button class="sub-tab" id="btnOnlyHard">فقط نیازمند مرور</button>
+          </div>
+          <div style="font-size:13px;font-weight:800;color:var(--blue);" id="flashCounter">1 / 1</div>
+        </div>
+        <div class="progress-track light" style="margin:10px 0 0;height:8px;">
+          <div class="progress-fill green" id="flashBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="flash-stage">
+        <div class="flashcard" id="flashcard">
+          <div class="flash-face flash-front">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+              <span class="unit-badge" id="fcUnitBadge">درس ۶</span>
+              <button class="audio-btn" id="fcAudioBtn" title="تلفظ پرتغالی">🔊</button>
+            </div>
+            <div>
+              <div class="flash-main ltr" id="fcPt">Retrato falado</div>
+              <div class="flash-sub" id="fcHint" style="color:var(--muted);">برای دیدن معنی و مثال کلیک کن</div>
+            </div>
+            <div class="tag" id="fcCatBadge">واژگان</div>
+          </div>
+          <div class="flash-face flash-back">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:700;color:#fff4a3;" id="fcBackTag">پاسخ</span>
+              <button class="audio-btn" id="fcBackAudioBtn" title="تلفظ مثال">🔊</button>
+            </div>
+            <div>
+              <div class="flash-main" id="fcFa" style="font-size:24px;">چهره‌نگاری</div>
+              <div class="flash-sub ltr" id="fcExPt" style="background:rgba(255,255,255,0.14);padding:8px 12px;border-radius:10px;margin-top:8px;"></div>
+              <div class="flash-sub" id="fcExFa" style="margin-top:6px;font-size:12.5px;opacity:.92;"></div>
+            </div>
+            <div style="font-size:11.5px;opacity:.8;">دوباره کلیک کن تا برگردد</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-controls">
+        <button class="btn btn-coral" id="fcReviewBtn">😓 دوباره مرور کنم</button>
+        <button class="btn btn-outline" id="fcShuffleBtn">🔀 بُر زدن کارت‌ها</button>
+        <button class="btn btn-green" id="fcKnowBtn">✅ بلدم! (+10 XP)</button>
+      </div>
+    </section>
+
+    <!-- SENTENCE BUILDER -->
+    <section class="view" id="view-builder">
+      <div class="unit-ribbon" id="builderUnitRibbon"></div>
+      <div class="card builder-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <span class="unit-badge" id="sbUnitBadge">درس ۶</span>
+          <span style="font-size:13px;font-weight:800;color:var(--blue);" id="sbCounter">1 / 1</span>
+        </div>
+        <h3 style="font-size:18px;font-weight:800;margin-bottom:4px;">این جمله را به پرتغالی بساز:</h3>
+        <div id="sbPrompt" style="font-size:17px;font-weight:700;color:var(--green-dark);background:var(--green-soft);padding:12px 14px;border-radius:13px;margin-top:8px;"></div>
+        <div id="sbHintText" style="font-size:12.5px;color:var(--muted);margin-top:8px;display:none;"></div>
+
+        <div class="builder-dropzone" id="sbDropzone"></div>
+        <div class="builder-bank" id="sbBank"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-green" id="sbCheckBtn">✅ بررسی جمله</button>
+          <button class="btn btn-outline" id="sbClearBtn">🧹 پاک کردن</button>
+          <button class="btn btn-outline" id="sbHintBtn">💡 راهنمایی</button>
+          <button class="btn btn-outline" id="sbAudioBtn">🔊 شنیدن پاسخ</button>
+          <button class="btn btn-blue" id="sbNextBtn" style="margin-right:auto;">جمله بعدی ←</button>
+        </div>
+        <div class="feedback" id="sbFeedback"></div>
+      </div>
+    </section>
+
+    <!-- STORIES & COMPREHENSION -->
+    <section class="view" id="view-stories">
+      <div class="unit-ribbon" id="storyUnitRibbon"></div>
+      <div class="card">
+        <div class="section-head" style="margin-bottom:10px;">
+          <div>
+            <h2 id="storyTitle" class="ltr">Retrato Falado</h2>
+            <div id="storySubtitle" style="font-size:13px;color:var(--muted);"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="storyToggleFa">👁️ نمایش/مخفی ترجمه</button>
+            <button class="btn btn-green btn-sm" id="storyReadAllBtn">🔊 خواندن کل داستان</button>
+          </div>
+        </div>
+        <div id="storyBody"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px;font-weight:800;color:var(--blue);margin-bottom:10px;">📝 تست درک مطلب داستان</h3>
+        <div id="storyQuizArea"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ ARENA -->
+    <section class="view" id="view-quiz">
+      <div class="unit-ribbon" id="quizUnitRibbon"></div>
+      <div class="card" style="max-width:780px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="unit-badge" id="qzUnitBadge">درس ۶</span>
+            <span class="tag" id="qzScoreTag">امتیاز: 0</span>
+          </div>
+          <span style="font-size:13px;font-weight:800;color:var(--blue);" id="qzCounter">سؤال 1 از 1</span>
+        </div>
+        <div class="progress-track light" style="height:9px;margin-bottom:16px;">
+          <div class="progress-fill green" id="qzBar" style="width:0%"></div>
+        </div>
+
+        <div id="qzQuestion" style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:6px;"></div>
+        <div id="qzSub" class="ltr" style="font-size:15px;color:var(--blue);font-weight:700;margin-bottom:6px;"></div>
+        <div class="option-grid" id="qzOptions"></div>
+        <div class="feedback" id="qzFeedback"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-outline btn-sm" id="qzRestartBtn">🔄 شروع مجدد این آزمون</button>
+          <button class="btn btn-blue" id="qzNextBtn" style="display:none;">سؤال بعدی ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- IRREGULAR VERBS & SIMPLE PAST -->
+    <section class="view" id="view-verbs">
+      <div class="sub-tabs" id="verbModeTabs">
+        <button class="sub-tab active" data-vmode="drill">🎮 بازی سرعتی صرف فعل (گذشته ساده و بی‌قاعده)</button>
+        <button class="sub-tab" data-vmode="table">📋 جدول کامل صرف افعال درس ۱ تا ۶</button>
+      </div>
+
+      <div id="verbDrillPane" class="card" style="max-width:780px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="sub-tab active" data-vtense="all">همه (گذشته ساده + حال بی‌قاعده)</button>
+            <button class="sub-tab" data-vtense="past">فقط Pretérito Perfeito</button>
+            <button class="sub-tab" data-vtense="present">فقط Presente بی‌قاعده</button>
+          </div>
+          <div style="font-weight:800;font-size:13px;color:var(--coral);" id="verbComboTag">🔥 کومبو: 0</div>
+        </div>
+
+        <div style="background:linear-gradient(135deg,#fff9d6,#e6f7ed);border:1.5px solid #fde68a;border-radius:18px;padding:18px;text-align:center;">
+          <div style="font-size:12.5px;font-weight:800;color:#7c5e00;" id="vdTenseLabel">Pretérito Perfeito Simples</div>
+          <div style="font-size:28px;font-weight:900;color:var(--blue);margin:4px 0;" class="ltr" id="vdVerbInf">IR (رفتن)</div>
+          <div style="font-size:18px;font-weight:800;color:var(--text);">
+            ضمیر: <span class="ltr" id="vdPronoun" style="color:var(--coral);">eu</span>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;" id="vdSentenceHint"></div>
+        </div>
+
+        <div class="option-grid" id="vdOptions"></div>
+        <div class="feedback" id="vdFeedback"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+          <button class="btn btn-outline btn-sm" id="vdAudioBtn">🔊 تلفظ فعل درست</button>
+          <button class="btn btn-blue" id="vdNextBtn" style="display:none;">سؤال بعدی ←</button>
+        </div>
+      </div>
+
+      <div id="verbTablePane" class="card" style="display:none;">
+        <div class="section-head">
+          <h2>جدول صرف افعال مهم و بی‌قاعده (Presente و Pretérito Perfeito Simples)</h2>
+          <span class="tag">بر اساس واحدهای ۱ تا ۶ کتاب</span>
+        </div>
+        <div class="table-wrap">
+          <table class="verb-table">
+            <thead>
+              <tr>
+                <th>فعل (مصدر)</th>
+                <th>معنی</th>
+                <th>نوع</th>
+                <th>زمان</th>
+                <th class="ltr">eu</th>
+                <th class="ltr">você / ele / ela</th>
+                <th class="ltr">nós / a gente*</th>
+                <th class="ltr">vocês / eles / elas</th>
+                <th>تلفظ</th>
+              </tr>
+            </thead>
+            <tbody id="verbTableBody"></tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:10px;">
+          * نکته امتحانی درس ۴: ضمیر <span class="ltr"><strong>a gente</strong></span> به معنی «ما» است اما فعل بعد از آن دقیقاً مانند <strong><span class="ltr">ele/ela/você</span></strong> صرف می‌شود! (مثال: <span class="ltr">a gente foi / a gente comprou</span>)
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-card">
+      <div style="font-size:52px;margin-bottom:6px;" id="modalEmoji">🏆</div>
+      <h2 id="modalTitle" style="font-size:22px;font-weight:900;color:var(--blue);margin-bottom:6px;">آفرین!</h2>
+      <p id="modalText" style="font-size:14px;color:var(--muted);margin-bottom:16px;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-green" id="modalCloseBtn">ادامه بازی</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // ===== DATA (Reverse order: Unidade 6 -> 1, aligned to Falar... Ler... Escrever... Units 1–6) =====
+  const UNIT_ORDER = [6, 5, 4, 3, 2, 1];
+
+  const UNITS = [
+    {
+      num: 6,
+      pt: "Retrato falado",
+      fa: "چهره‌نگاری و توصیف افراد",
+      icon: "🕵️",
+      accent: "#ff5c39",
+      accentSoft: "#ffeae5",
+      tags: ["بدن و ظاهر", "VER · QUERER · PODER", "مفعول مستقیم", "امری (Imperativo)", "بیماری و سلامت"],
+      vocab: [
+        { pt: "o retrato falado", fa: "چهره‌نگاری (تصویر توصیفی)", note: "مکالمه پلیسی درس ۶" },
+        { pt: "o corpo humano", fa: "بدن انسان", note: "موضوع واژگان درس ۶" },
+        { pt: "os olhos", fa: "چشم‌ها", note: "جمع: olhos castanhos / verdes" },
+        { pt: "o cabelo", fa: "مو", note: "comprido / curto / liso / cacheado" },
+        { pt: "a cabeça", fa: "سر", note: "dor de cabeça = سردرد" },
+        { pt: "o nariz / a boca", fa: "بینی / دهان", note: "توصیف چهره" },
+        { pt: "o estômago", fa: "معده", note: "dor de estômago = معده‌درد" },
+        { pt: "a febre", fa: "تب", note: "estar com febre = تب داشتن" },
+        { pt: "o resfriado / a gripe", fa: "سرماخوردگی / آنفولانزا", note: "مکالمه سلامتی" },
+        { pt: "o remédio", fa: "دارو", note: "tomar remédio = دارو خوردن" },
+        { pt: "alto(a) / baixo(a)", fa: "قدبلند / قدکوتاه", note: "توصیف قد" },
+        { pt: "magro(a) / gordo(a)", fa: "لاغر / چاق", note: "توصیف هیکل" }
+      ],
+      phrases: [
+        { pt: "Meu tipo ideal tem olhos castanhos e é muito simpático.", fa: "تیپ ایده‌آل من چشم‌های قهوه‌ای دارد و خیلی خوش‌برخورد است." },
+        { pt: "Você está doente? Está com febre?", fa: "مریضی؟ تب داری؟" },
+        { pt: "Não posso sair hoje porque estou gripado.", fa: "امروز نمی‌توانم بیرون بروم چون سرما خورده‌ام." },
+        { pt: "Eu o vi ontem no cinema.", fa: "دیروز او را در سینما دیدم. (ضمیر مفعول مستقیم)" },
+        { pt: "Tome este remédio e descanse bastante!", fa: "این دارو را بخور و حسابی استراحت کن! (امری)" },
+        { pt: "Alô! Todos os carros atentos!", fa: "الو! همه ماشین‌ها (گشت‌ها) گوش‌به‌زنگ باشند!" }
+      ],
+      grammar: [
+        {
+          title: "افعال بی‌قاعده مهم: VER، QUERER، PODER",
+          body: "این سه فعل در زمان حال (و نیز گذشته ساده) پرکاربردترین افعال درس ۶ هستند:",
+          bullets: [
+            "VER (دیدن) — حال: eu vejo, você vê, nós vemos, eles veem | گذشته: eu vi, você viu, nós vimos, eles viram",
+            "QUERER (خواستن) — حال: eu quero, você quer, nós queremos, eles querem | گذشته: eu quis, você quis, nós quisemos, eles quiseram",
+            "PODER (توانستن) — حال: eu posso, você pode, nós podemos, eles podem | گذشته: eu pude, você pôde, nós pudemos, eles puderam"
+          ],
+          example: "Eu quero ver o médico, mas não posso esperar muito."
+        },
+        {
+          title: "ضمایر مفعول مستقیم (Objeto Direto)",
+          body: "برای جلوگیری از تکرار اسم مفعول، از o, a, os, as استفاده می‌کنیم:",
+          bullets: [
+            "o (مذکر مفرد)، a (مؤنث مفرد)، os (مذکر جمع)، as (مؤنث جمع)",
+            "me (مرا)، te (تو را)، nos (ما را)"
+          ],
+          example: "Onde está o remédio? — Eu o comprei agora mesmo."
+        },
+        {
+          title: "وجه امری (Modo Imperativo)",
+          body: "برای دادن دستور، توصیه پزشکی یا درخواست مؤدبانه (با você):",
+          bullets: [
+            "افعال -ar به -e ختم می‌شوند: falar → Fale! | tomar → Tome! | descansar → Descanse!",
+            "افعال -er / -ir به -a ختم می‌شوند: comer → Coma! | abrir → Abra! | beber → Beba!"
+          ],
+          example: "Beba muita água e não saia no frio!"
+        }
+      ]
+    },
+    {
+      num: 5,
+      pt: "No jornaleiro",
+      fa: "در کیوسک روزنامه‌فروشی",
+      icon: "📰",
+      accent: "#7c3aed",
+      accentSoft: "#f3e8ff",
+      tags: ["گذشته SER/ESTAR/TER/IR", "حرف اضافه por", "ساعت و اعداد", "há / daqui a", "خرید"],
+      vocab: [
+        { pt: "o jornaleiro / a banca", fa: "روزنامه‌فروش / کیوسک", note: "عنوان درس ۵" },
+        { pt: "o jornal / a revista", fa: "روزنامه / مجله", note: "خرید در کیوسک" },
+        { pt: "a estação", fa: "ایستگاه / فصل", note: "Na estação" },
+        { pt: "as horas", fa: "ساعت‌ها", note: "Que horas são?" },
+        { pt: "os números", fa: "اعداد", note: "cem, duzentos, mil..." },
+        { pt: "a semana / o mês", fa: "هفته / ماه", note: "تقویم و زمان" },
+        { pt: "as estações do ano", fa: "فصل‌های سال", note: "verão, outono, inverno, primavera" },
+        { pt: "o rio", fa: "رودخانه", note: "متن Rios do Brasil" },
+        { pt: "as compras", fa: "خریدها", note: "fazer compras" },
+        { pt: "o troco", fa: "بقیه پول (پول خرد)", note: "خرید روزمره" },
+        { pt: "caro / barato", fa: "گران / ارزان", note: "مقایسه قیمت" },
+        { pt: "abrir (abri)", fa: "باز کردن (باز کردم)", note: "گذشته ساده -ir" }
+      ],
+      phrases: [
+        { pt: "Assim não dá!", fa: "این‌طوری نمی‌شود! / این‌جوری قابل قبول نیست!" },
+        { pt: "Vamos passar no jornaleiro para comprar o jornal.", fa: "بیایید سر راه از کیوسک رد شویم تا روزنامه بخریم." },
+        { pt: "Eu fui ao Brasil há dois anos.", fa: "دو سال پیش به برزیل رفتم. (há = پیش)" },
+        { pt: "O trem sai daqui a dez minutos.", fa: "قطار ۱۰ دقیقه دیگر حرکت می‌کند. (daqui a = دیگر)" },
+        { pt: "Passei pela praça por causa do trânsito.", fa: "به‌خاطر ترافیک از میدان رد شدم. (por + a = pela)" },
+        { pt: "Quanto custa esta revista?", fa: "این مجله چقدر است؟" }
+      ],
+      grammar: [
+        {
+          title: "گذشته ساده افعال بی‌قاعده: SER, ESTAR, TER, IR",
+          body: "این چهار فعل مهم‌ترین سؤال امتحانی درس ۵ هستند! دقت کنید SER و IR در گذشته دقیقاً یک شکل دارند:",
+          bullets: [
+            "SER و IR: fui, foi, fomos, foram",
+            "ESTAR: estive, esteve, estivemos, estiveram",
+            "TER: tive, teve, tivemos, tiveram"
+          ],
+          example: "Ontem eu fui ao centro, mas não tive tempo de entrar na banca."
+        },
+        {
+          title: "تفاوت há و daqui a",
+          body: "برای بیان فاصله زمانی از حال بسیار پرکاربرد و امتحانی:",
+          bullets: [
+            "há + مدت زمان = «... پیش» (گذشته)",
+            "daqui a + مدت زمان = «... دیگر» (آینده)"
+          ],
+          example: "Cheguei há uma hora e vou sair daqui a vinte minutos."
+        },
+        {
+          title: "حرف اضافه por و ادغام‌هایش",
+          body: "حرف اضافه por با حروف تعریف ادغام می‌شود:",
+          bullets: [
+            "por + o = pelo | por + a = pela | por + os = pelos | por + as = pelas",
+            "معنی: از طریق، از میان، به‌مدت، در ازای، به‌خاطر (por causa de)"
+          ],
+          example: "Andamos pelo parque e depois passamos pela estação."
+        }
+      ]
+    },
+    {
+      num: 4,
+      pt: "Procurando um apartamento",
+      fa: "دنبال آپارتمان گشتن",
+      icon: "🏠",
+      accent: "#009c3b",
+      accentSoft: "#e6f7ed",
+      tags: ["مبلمان", "گذشته باقاعده", "a gente vs nós", "LER · PREFERIR", "preciso de"],
+      vocab: [
+        { pt: "o apartamento", fa: "آپارتمان", note: "عنوان درس ۴" },
+        { pt: "os móveis", fa: "مبلمان و اثاثیه", note: "میز، مبل، تخت..." },
+        { pt: "a sala / o quarto", fa: "پذیرایی / اتاق خواب", note: "بخش‌های خانه" },
+        { pt: "a cozinha / o banheiro", fa: "آشپزخانه / سرویس بهداشتی", note: "بخش‌های خانه" },
+        { pt: "o sofá / a poltrona", fa: "کاناپه / مبل راحتی", note: "مبلمان" },
+        { pt: "a cama / o guarda-roupa", fa: "تختخواب / کمد لباس", note: "اتاق خواب" },
+        { pt: "a geladeira / o fogão", fa: "یخچال / اجاق گاز", note: "آشپزخانه" },
+        { pt: "perto de / longe de", fa: "نزدیک به / دور از", note: "قید مکان" },
+        { pt: "ao lado de / em frente a", fa: "کنارِ / روبه‌رویِ", note: "قید مکان" },
+        { pt: "o aluguel", fa: "اجاره", note: "جستجوی خانه" },
+        { pt: "barato / claro / arejado", fa: "ارزان / نورگیر / دلباز", note: "توصیف خانه" },
+        { pt: "ler (li / leu)", fa: "خواندن", note: "فعل مهم درس ۴" }
+      ],
+      phrases: [
+        { pt: "Foi um negócio da China!", fa: "واقعاً معامله عالی و سودآوری بود! (اصطلاح درس ۴)" },
+        { pt: "Estou procurando um apartamento perto do centro.", fa: "دنبال یک آپارتمان نزدیک مرکز شهر هستم." },
+        { pt: "A gente comprou um sofá novo num bazar.", fa: "ما یک مبل نو از یک بازارچه خریدیم." },
+        { pt: "Eu preciso de uma mesa grande para a sala.", fa: "من به یک میز بزرگ برای پذیرایی نیاز دارم." },
+        { pt: "Você prefere um apartamento claro ou silencioso?", fa: "آپارتمان نورگیر ترجیح می‌دهی یا ساکت؟" },
+        { pt: "Eles moram num lugar muito agradável.", fa: "آن‌ها در جای خیلی دلپذیری زندگی می‌کنند." }
+      ],
+      grammar: [
+        {
+          title: "گذشته ساده باقاعده (Pretérito Perfeito Regular)",
+          body: "ساختار بسیار منظم افعال باقاعده در گذشته ساده:",
+          bullets: [
+            "-AR (falar): falei, falou, falamos, falaram",
+            "-ER (comer): comi, comeu, comemos, comeram",
+            "-IR (abrir): abri, abriu, abrimos, abriram"
+          ],
+          example: "Ontem eu aluguei um apartamento, comi pizza e abri as janelas."
+        },
+        {
+          title: "کاربرد a gente به‌جای nós و ادغام num",
+          body: "دو نکته خیلی مهم امتحانی درس ۴:",
+          bullets: [
+            "a gente = ما (گفتاری)، اما فعل مثل ele/ela صرف می‌شود: a gente falou (نه falamos!)",
+            "em + um = num | em + uma = numa (مثال: num apartamento / numa sala)"
+          ],
+          example: "A gente morou numa casa pequena no ano passado."
+        },
+        {
+          title: "preciso vs preciso de",
+          body: "اگر بعدش فعل بیاید بدون de، و اگر اسم بیاید با de می‌آید:",
+          bullets: [
+            "preciso + فعل (بدون de): Preciso comprar um sofá.",
+            "preciso de + اسم: Preciso de um sofá."
+          ],
+          example: "Eu preciso estudar mais. / Eu preciso de um livro."
+        }
+      ]
+    },
+    {
+      num: 3,
+      pt: "No restaurante",
+      fa: "در رستوران و غذاهای برزیلی",
+      icon: "🍽️",
+      accent: "#e11d48",
+      accentSoft: "#ffe4e6",
+      tags: ["غذا و نوشیدنی", "SER × ESTAR", "antes de / depois de", "جمع بستن", "پرسش‌ها"],
+      vocab: [
+        { pt: "o restaurante", fa: "رستوران", note: "عنوان درس ۳" },
+        { pt: "o almoço / o jantar", fa: "ناهار / شام", note: "وعده‌های غذایی" },
+        { pt: "o cardápio", fa: "منوی غذا", note: "در رستوران" },
+        { pt: "a conta", fa: "صورت‌حساب", note: "A conta, por favor!" },
+        { pt: "o garçom", fa: "گارسون", note: "سفارش دادن" },
+        { pt: "arroz e feijão", fa: "برنج و لوبیا", note: "غذای اصلی برزیلی" },
+        { pt: "a feijoada", fa: "فیژوادا (خورش لوبیا سیاه)", note: "متن Um almoço bem brasileiro" },
+        { pt: "o suco / a água / o café", fa: "آبمیوه / آب / قهوه", note: "نوشیدنی‌ها" },
+        { pt: "a sobremesa", fa: "دسر", note: "بعد از غذا" },
+        { pt: "a salada / a carne", fa: "سالاد / گوشت", note: "غذاها" },
+        { pt: "gostoso(a) / quente / frio(a)", fa: "خوشمزه / داغ / سرد", note: "صفت‌های غذا" },
+        { pt: "antes de / depois de", fa: "قبل از / بعد از", note: "زمان‌بندی" }
+      ],
+      phrases: [
+        { pt: "A feijoada está muito gostosa hoje!", fa: "فیژوادا امروز خیلی خوشمزه است! (حالت موقت → estar)" },
+        { pt: "Este restaurante é muito bom.", fa: "این رستوران خیلی خوب است. (ویژگی دائمی → ser)" },
+        { pt: "Antes de jantar, nós vamos tomar um suco.", fa: "قبل از شام خوردن، آبمیوه می‌خوریم." },
+        { pt: "Depois do almoço, eu sempre tomo um cafezinho.", fa: "بعد از ناهار، همیشه یک قهوه کوچک می‌خورم." },
+        { pt: "Garçom, a conta, por favor!", fa: "گارسون، لطفاً صورت‌حساب!" }
+      ],
+      grammar: [
+        {
+          title: "تفاوت طلایی SER و ESTAR",
+          body: "یکی از پرتکرارترین سؤال‌های امتحان درس ۳:",
+          bullets: [
+            "SER (هویت، ویژگی دائمی، ملیت، شغل، جنس، زمان): O café é brasileiro. / Ela é médica.",
+            "ESTAR (حالت موقت، مکان متغیر، وضعیت جسمی/احساسی، مزه غذای امروز): O café está frio. / Estou no restaurante."
+          ],
+          example: "Ele é alegre (ذاتاً شاد است) vs Ele está alegre hoje (امروز خوشحال است)."
+        },
+        {
+          title: "قانون جمع بستن (Plural)",
+          body: "قاعده سریع برای جمع اسامی در پرتغالی:",
+          bullets: [
+            "ختم به مصوت ← +s: prato → pratos | casa → casas",
+            "ختم به -m ← -ns: garçom → garçons | homem → homens",
+            "ختم به -al/-el/-ol ← -is: jornal → jornais | hotel → hotéis",
+            "ختم به -r/-z ← +es: colher → colheres"
+          ],
+          example: "Dois sucos naturais e os jornais da manhã."
+        }
+      ]
+    },
+    {
+      num: 2,
+      pt: "A cidade",
+      fa: "شهر، تلفن و کارهای روزمره",
+      icon: "🏙️",
+      accent: "#1d4ed8",
+      accentSoft: "#e8efff",
+      tags: ["HAVER و IR", "este/esse/aquele", "gostar de", "TER و مالکیت", "حال استمراری"],
+      vocab: [
+        { pt: "a cidade / a rua", fa: "شهر / خیابان", note: "عنوان درس ۲" },
+        { pt: "a praça / o banco", fa: "میدان / بانک", note: "مکان‌های شهری" },
+        { pt: "o carro / o ônibus / o metrô", fa: "ماشین / اتوبوس / مترو", note: "حمل‌ونقل (ir de...)" },
+        { pt: "a pé", fa: "پیاده", note: "ir a pé" },
+        { pt: "o telefone / a ligação", fa: "تلفن / تماس", note: "بخش Ao telefone" },
+        { pt: "atender", fa: "پاسخ دادن (تلفن)", note: "atender o telefone" },
+        { pt: "meu / minha / seu / sua", fa: "مال من / مال تو یا شما", note: "ضمایر ملکی" },
+        { pt: "este / esse / aquele", fa: "این / آن (نزدیک تو) / آن (دور)", note: "ضمایر اشاره" },
+        { pt: "gostar de", fa: "دوست داشتن", note: "همیشه با حرف اضافه de" },
+        { pt: "há (haver)", fa: "وجود دارد", note: "Há um banco aqui perto." }
+      ],
+      phrases: [
+        { pt: "Eu vou ao trabalho de ônibus, mas volto a pé.", fa: "با اتوبوس به محل کار می‌روم، ولی پیاده برمی‌گردم." },
+        { pt: "Eu gosto muito de música brasileira.", fa: "من خیلی از موسیقی برزیلی خوشم می‌آید." },
+        { pt: "Alô? Quem está falando?", fa: "الو؟ چه کسی صحبت می‌کند؟" },
+        { pt: "Neste bairro há ótimos cafés.", fa: "در این محله کافه‌های عالی وجود دارد." },
+        { pt: "Estou estudando português agora.", fa: "الان دارم پرتغالی می‌خوانم. (حال استمراری)" }
+      ],
+      grammar: [
+        {
+          title: "افعال HAVER، IR و TER",
+          body: "نکات مهم درس ۲:",
+          bullets: [
+            "HAVER به معنی «وجود داشتن» غیرشخصی است (فقط مفرد: há): Há dois bancos na rua.",
+            "IR: vou, vai, vamos, vão (ir de ônibus = با اتوبوس / ir a pé = پیاده / ir ao cinema = به سینما)",
+            "TER: tenho, tem, temos, têm (دقت به آکسان در têm برای جمع!)"
+          ],
+          example: "Eles têm um carro, mas hoje vão de metrô."
+        },
+        {
+          title: "اشاره (este/esse/aquele) و حال استمراری",
+          body: "موقعیت‌یابی و انجام کار در همین لحظه:",
+          bullets: [
+            "este (نزدیک گوینده) → neste | esse (نزدیک شنونده) → nesse | aquele (دور از هر دو) → naquele",
+            "حال استمراری: estar (در حال) + فعل با پایان -ndo (falando, comendo, abrindo)"
+          ],
+          example: "Ela está atendendo o telefone naquele escritório."
+        }
+      ]
+    },
+    {
+      num: 1,
+      pt: "Cumprimentos",
+      fa: "احوال‌پرسی و پایه‌های زبان",
+      icon: "👋",
+      accent: "#d97706",
+      accentSoft: "#fef3c7",
+      tags: ["احوال‌پرسی", "مذکر و مؤنث", "ادغام de و em", "Onde?", "حال ساده"],
+      vocab: [
+        { pt: "Bom dia / Boa tarde / Boa noite", fa: "صبح بخیر / عصر بخیر / شب بخیر", note: "احوال‌پرسی" },
+        { pt: "Oi / Olá", fa: "سلام", note: "دوستانه / رسمی" },
+        { pt: "Tudo bem?", fa: "همه چی خوبه؟ / حالت چطوره؟", note: "پاسخ: Tudo ótimo!" },
+        { pt: "Muito prazer!", fa: "از آشنایی‌تان خوشبختم!", note: "معرفی" },
+        { pt: "Obrigado / Obrigada", fa: "ممنون (مذکر / مؤنث)", note: "گوینده مرد/زن" },
+        { pt: "Com licença / Desculpe", fa: "با اجازه / ببخشید", note: "مؤدبانه" },
+        { pt: "Até logo / Tchau", fa: "به‌زودی می‌بینمت / خداحافظ", note: "خداحافظی" },
+        { pt: "Onde?", fa: "کجا؟", note: "سؤال مکانی" },
+        { pt: "o / a / os / as", fa: "حروف تعریف معین (مذکر/مؤنث)", note: "o livro / a casa" },
+        { pt: "de / em", fa: "از، مالِ / در", note: "do, da, no, na" }
+      ],
+      phrases: [
+        { pt: "Oi, tudo bem? — Tudo ótimo, obrigado!", fa: "سلام، خوبی؟ — همه چی عالیه، ممنون!" },
+        { pt: "Onde você mora? — Moro no Brasil.", fa: "کجا زندگی می‌کنی؟ — در برزیل زندگی می‌کنم." },
+        { pt: "De onde você é? — Sou do Irã.", fa: "اهل کجایی؟ — اهل ایران هستم." },
+        { pt: "Ele trabalha na escola e fala português.", fa: "او در مدرسه کار می‌کند و پرتغالی صحبت می‌کند." }
+      ],
+      grammar: [
+        {
+          title: "ادغام حروف اضافه de و em با حروف تعریف",
+          body: "در پرتغالی این ادغام‌ها اجباری هستند:",
+          bullets: [
+            "de + o = do | de + a = da | de + os = dos | de + as = das",
+            "em + o = no | em + a = na | em + os = nos | em + as = nas"
+          ],
+          example: "O livro está na mesa do professor."
+        },
+        {
+          title: "حال ساده باقاعده (Presente Simples)",
+          body: "پایانه‌های اصلی برای افعال -ar / -er / -ir:",
+          bullets: [
+            "falar: falo, fala, falamos, falam",
+            "comer: como, come, comemos, comem",
+            "abrir: abro, abre, abrimos, abrem"
+          ],
+          example: "Nós falamos português e moramos na cidade."
+        }
+      ]
+    }
+  ];
+
+  // Flashcards (ordered 6 -> 1)
+  const FLASHCARDS = [
+    // Unit 6
+    { id: "f6_1", u: 6, cat: "vocab", pt: "Retrato falado", fa: "چهره‌نگاری (تصویر توصیفی)", exPt: "O policial fez um retrato falado do homem.", exFa: "پلیس یک چهره‌نگاری از مرد تهیه کرد." },
+    { id: "f6_2", u: 6, cat: "phrase", pt: "Meu tipo ideal", fa: "تیپ ایده‌آل من", exPt: "Meu tipo ideal é alto e tem olhos verdes.", exFa: "تیپ ایده‌آل من قدبلند است و چشم سبز دارد." },
+    { id: "f6_3", u: 6, cat: "vocab", pt: "Você está doente?", fa: "آیا مریض هستی؟", exPt: "Estou com febre e dor de cabeça.", exFa: "تب و سردرد دارم." },
+    { id: "f6_4", u: 6, cat: "verb", pt: "VER (گذشته ساده)", fa: "دیدن: vi / viu / vimos / viram", exPt: "Eu o vi ontem perto do hospital.", exFa: "دیروز او را نزدیک بیمارستان دیدم." },
+    { id: "f6_5", u: 6, cat: "verb", pt: "PODER (گذشته ساده)", fa: "توانستن: pude / pôde / pudemos / puderam", exPt: "Não pude ir porque fiquei doente.", exFa: "نتوانستم بروم چون مریض شدم." },
+    { id: "f6_6", u: 6, cat: "verb", pt: "QUERER (گذشته ساده)", fa: "خواستن: quis / quis / quisemos / quiseram", exPt: "Eles quiseram comprar o remédio.", exFa: "آن‌ها خواستند دارو را بخرند." },
+    { id: "f6_7", u: 6, cat: "phrase", pt: "Tome este remédio!", fa: "این دارو را بخور! (امری)", exPt: "Beba água e descanse bastante.", exFa: "آب بنوش و زیاد استراحت کن." },
+    // Unit 5
+    { id: "f5_1", u: 5, cat: "phrase", pt: "Assim não dá!", fa: "این‌طوری نمی‌شود!", exPt: "O ônibus atrasou de novo. Assim não dá!", exFa: "اتوبوس دوباره دیر کرد. این‌طوری نمی‌شود!" },
+    { id: "f5_2", u: 5, cat: "vocab", pt: "No jornaleiro", fa: "در کیوسک روزنامه‌فروشی", exPt: "Comprei um jornal e uma revista na banca.", exFa: "یک روزنامه و یک مجله از کیوسک خریدم." },
+    { id: "f5_3", u: 5, cat: "verb", pt: "SER / IR (گذشته ساده)", fa: "بودن/رفتن: fui / foi / fomos / foram", exPt: "Ontem fui à estação e foi muito rápido.", exFa: "دیروز به ایستگاه رفتم و خیلی سریع بود." },
+    { id: "f5_4", u: 5, cat: "verb", pt: "ESTAR (گذشته ساده)", fa: "بودن (موقت): estive / esteve / estivemos / estiveram", exPt: "Eu estive no Rio há dois meses.", exFa: "دو ماه پیش در ریو بودم." },
+    { id: "f5_5", u: 5, cat: "verb", pt: "TER (گذشته ساده)", fa: "داشتن: tive / teve / tivemos / tiveram", exPt: "Nós tivemos uma prova difícil hoje.", exFa: "امروز امتحان سختی داشتیم." },
+    { id: "f5_6", u: 5, cat: "phrase", pt: "há vs daqui a", fa: "... پیش  /  ... دیگر", exPt: "Cheguei há 10 minutos e saio daqui a 1 hora.", exFa: "۱۰ دقیقه پیش رسیدم و ۱ ساعت دیگر می‌روم." },
+    // Unit 4
+    { id: "f4_1", u: 4, cat: "phrase", pt: "Um negócio da China!", fa: "یک معامله فوق‌العاده سودآور!", exPt: "Alugamos este apartamento por pouco dinheiro. Foi um negócio da China!", exFa: "این آپارتمان را با پول کم اجاره کردیم. معامله معرکه‌ای بود!" },
+    { id: "f4_2", u: 4, cat: "vocab", pt: "os móveis", fa: "مبلمان و اثاثیه", exPt: "A sala tem sofá, mesa e poltronas.", exFa: "پذیرایی مبل، میز و صندلی راحتی دارد." },
+    { id: "f4_3", u: 4, cat: "phrase", pt: "a gente vs nós", fa: "هر دو «ما»، اما فعل a gente مفرد است", exPt: "A gente comprou uma geladeira nova.", exFa: "ما یک یخچال نو خریدیم." },
+    { id: "f4_4", u: 4, cat: "verb", pt: "LER (گذشته ساده)", fa: "خواندن: li / leu / lemos / leram", exPt: "Eu li o anúncio do apartamento ontem.", exFa: "دیروز آگهی آپارتمان را خواندم." },
+    { id: "f4_5", u: 4, cat: "phrase", pt: "preciso vs preciso de", fa: "قبل فعل بی‌حرف اضافه، قبل اسم با de", exPt: "Preciso estudar. / Preciso de uma cama.", exFa: "باید درس بخوانم. / به یک تخت نیاز دارم." },
+    // Unit 3
+    { id: "f3_1", u: 3, cat: "vocab", pt: "o cardápio / a conta", fa: "منو / صورت‌حساب", exPt: "Garçom, o cardápio, por favor!", exFa: "گارسون، لطفاً منو!" },
+    { id: "f3_2", u: 3, cat: "phrase", pt: "SER × ESTAR", fa: "دائمی/هویت × حالت موقت/مکان", exPt: "A feijoada é brasileira e hoje está quente.", exFa: "فیژوادا برزیلی است و امروز داغ است." },
+    { id: "f3_3", u: 3, cat: "vocab", pt: "antes de / depois de", fa: "قبل از / بعد از", exPt: "Depois do almoço, vou tomar café.", exFa: "بعد از ناهار قهوه می‌خورم." },
+    // Unit 2
+    { id: "f2_1", u: 2, cat: "verb", pt: "HAVER (وجود داشتن)", fa: "فقط شکل مفرد: há", exPt: "Há muitos cafés neste bairro.", exFa: "در این محله کافه‌های زیادی وجود دارد." },
+    { id: "f2_2", u: 2, cat: "phrase", pt: "atender o telefone", fa: "پاسخ دادن به تلفن", exPt: "Ela está atendendo o telefone agora.", exFa: "او الان دارد به تلفن جواب می‌دهد." },
+    { id: "f2_3", u: 2, cat: "phrase", pt: "ir de ônibus / ir a pé", fa: "با اتوبوس رفتن / پیاده رفتن", exPt: "Vou de metrô e volto a pé.", exFa: "با مترو می‌روم و پیاده برمی‌گردم." },
+    // Unit 1
+    { id: "f1_1", u: 1, cat: "phrase", pt: "Tudo bem? — Tudo ótimo!", fa: "همه چی خوبه؟ — عالیه!", exPt: "Oi, Ana! Tudo bem?", exFa: "سلام آنا! خوبی؟" },
+    { id: "f1_2", u: 1, cat: "vocab", pt: "do / da / no / na", fa: "ادغام de و em با o و a", exPt: "O livro está na mesa do professor.", exFa: "کتاب روی میز استاد است." },
+    { id: "f1_3", u: 1, cat: "phrase", pt: "Muito prazer!", fa: "از آشنایی‌تان خوشبختم!", exPt: "Sou o Carlos. Muito prazer!", exFa: "من کارلوس هستم. خوشبختم!" }
+  ];
+
+  // Sentence Builder items (6 -> 1)
+  const SENTENCES = [
+    { u: 6, fa: "من دیروز او (مذکر) را در بیمارستان دیدم.", words: ["Eu", "o", "vi", "ontem", "no", "hospital"], hint: "از ضمیر مفعول مستقیم «o» و گذشته فعل ver (vi) استفاده کن." },
+    { u: 6, fa: "این دارو را بخور و حسابی استراحت کن!", words: ["Tome", "este", "remédio", "e", "descanse", "bastante"], hint: "هر دو فعل به شکل امری با você هستند: Tome / descanse" },
+    { u: 6, fa: "امروز نمی‌توانم بیرون بروم چون تب دارم.", words: ["Não", "posso", "sair", "hoje", "porque", "tenho", "febre"], hint: "منفی در پرتغالی با Não قبل از posso می‌آید." },
+    { u: 5, fa: "دو سال پیش به برزیل رفتم.", words: ["Eu", "fui", "ao", "Brasil", "há", "dois", "anos"], hint: "برای «پیش» از há و برای گذشته رفتن از fui استفاده کن." },
+    { u: 5, fa: "قطار ۱۰ دقیقه دیگر حرکت می‌کند.", words: ["O", "trem", "sai", "daqui", "a", "dez", "minutos"], hint: "عبارت «... دیگر» برابر با daqui a است." },
+    { u: 5, fa: "این‌طوری نمی‌شود!", words: ["Assim", "não", "dá"], hint: "اصطلاح معروف درس ۵ در کیوسک روزنامه‌فروشی." },
+    { u: 4, fa: "ما یک مبل نو از بازارچه خریدیم (با a gente).", words: ["A", "gente", "comprou", "um", "sofá", "novo"], hint: "فعل بعد از A gente مثل ele/ela در گذشته صرف می‌شود: comprou" },
+    { u: 4, fa: "من به یک میز بزرگ برای پذیرایی نیاز دارم.", words: ["Eu", "preciso", "de", "uma", "mesa", "grande"], hint: "قبل از اسم، preciso با de می‌آید." },
+    { u: 3, fa: "فیژوادا امروز خیلی خوشمزه است.", words: ["A", "feijoada", "está", "muito", "gostosa", "hoje"], hint: "حالت و طعم امروز غذا با estar بیان می‌شود." },
+    { u: 3, fa: "بعد از ناهار، قهوه می‌خورم.", words: ["Depois", "do", "almoço", "eu", "tomo", "café"], hint: "depois de + o = depois do" },
+    { u: 2, fa: "من خیلی از موسیقی برزیلی خوشم می‌آید.", words: ["Eu", "gosto", "muito", "de", "música", "brasileira"], hint: "فعل gostar همیشه همراه حرف اضافه de است." },
+    { u: 2, fa: "او الان دارد به تلفن جواب می‌دهد.", words: ["Ela", "está", "atendendo", "o", "telefone", "agora"], hint: "حال استمراری: está + atendendo" },
+    { u: 1, fa: "کتاب روی میز استاد است.", words: ["O", "livro", "está", "na", "mesa", "do", "professor"], hint: "em + a = na و de + o = do" }
+  ];
+
+  // Stories (6 -> 1)
+  const STORIES = [
+    {
+      u: 6,
+      title: "O Retrato Falado e o Resfriado",
+      subtitle: "داستان درس ۶: ترکیب «Retrato falado» و «Você está doente?»",
+      lines: [
+        { sp: "Policial", pt: "Alô! Todos os carros atentos! Estamos procurando um homem alto, magro, com cabelo escuro e olhos castanhos.", fa: "الو! همه گشت‌ها گوش‌به‌زنگ! دنبال مردی قدبلند، لاغر، با موی تیره و چشم‌های قهوه‌ای هستیم." },
+        { sp: "Lucas", pt: "Oi, Ana! Você o viu ontem perto da praça?", fa: "سلام آنا! دیروز او را نزدیک میدان دیدی؟" },
+        { sp: "Ana", pt: "Eu o vi, mas não pude falar porque estava doente e com febre.", fa: "دیدمش، ولی نتوانستم حرف بزنم چون مریض بودم و تب داشتم." },
+        { sp: "Médico", pt: "Ana, você tem um resfriado. Tome este remédio, beba bastante água e descanse em casa!", fa: "آنا، سرما خورده‌ای. این دارو را بخور، آب زیاد بنوش و در خانه استراحت کن!" }
+      ],
+      questions: [
+        { q: "مرد تحت تعقیب در داستان چه ویژگی ظاهری دارد؟", opts: ["قدبلند و چشم قهوه‌ای", "قدکوتاه و چشم آبی", "چاق و مو بلوند", "پیر و قدکوتاه"], ans: 0, exp: "alto, magro, com cabelo escuro e olhos castanhos" },
+        { q: "چرا آنا نتوانست با او صحبت کند؟", opts: ["چون دیر رسیده بود", "چون مریض بود و تب داشت", "چون تلفن نداشت", "چون به سفر رفته بود"], ans: 1, exp: "não pude falar porque estava doente e com febre" },
+        { q: "دکتر چه توصیه‌ای (با فعل امری) به آنا کرد؟", opts: ["بدود و ورزش کند", "سریع به ایستگاه برود", "دارو بخورد، آب بنوشد و استراحت کند", "روزنامه بخرد"], ans: 2, exp: "Tome este remédio, beba bastante água e descanse!" }
+      ]
+    },
+    {
+      u: 5,
+      title: "Manhã no Jornaleiro e Viagem ao Rio",
+      subtitle: "داستان درس ۵: کیوسک روزنامه‌فروشی، گذشته بی‌قاعده، há و daqui a",
+      lines: [
+        { sp: "Pedro", pt: "Vamos passar no jornaleiro! Quero comprar o jornal e uma revista.", fa: "بیایید از کیوسک رد شویم! می‌خواهم روزنامه و یک مجله بخرم." },
+        { sp: "Clara", pt: "O ônibus atrasou de novo... Assim não dá! Vamos perder o trem.", fa: "اتوبوس دوباره دیر کرد... این‌طوری نمی‌شود! قطار را از دست می‌دهیم." },
+        { sp: "Pedro", pt: "Calma! O trem sai daqui a vinte minutos. Ontem eu fui à estação e tive tempo de sobra.", fa: "آرام باش! قطار ۲۰ دقیقه دیگر حرکت می‌کند. دیروز رفتم ایستگاه و کلی وقت اضافه داشتم." },
+        { sp: "Clara", pt: "Eu estive no Rio há um ano e adorei ver os rios do Brasil!", fa: "یک سال پیش در ریو بودم و عاشق دیدن رودخانه‌های برزیل شدم!" }
+      ],
+      questions: [
+        { q: "عبارت «Assim não dá!» چه معنایی دارد؟", opts: ["چقدر خوب!", "این‌طوری نمی‌شود!", "بفرمایید داخل!", "خیلی ممنون!"], ans: 1, exp: "اصطلاح معروف درس ۵ وقتی اوضاع کلافه‌کننده می‌شود." },
+        { q: "قطار چه زمانی حرکت می‌کند؟", opts: ["۲۰ دقیقه پیش", "۲۰ دقیقه دیگر", "فردا صبح", "یک ساعت پیش"], ans: 1, exp: "daqui a vinte minutos = ۲۰ دقیقه دیگر" },
+        { q: "کلارا چه زمانی در ریو بوده است؟", opts: ["یک سال دیگر", "یک ماه پیش", "یک سال پیش", "دیروز"], ans: 2, exp: "há um ano = یک سال پیش" }
+      ]
+    },
+    {
+      u: 4,
+      title: "Um Negócio da China!",
+      subtitle: "داستان درس ۴: پیدا کردن آپارتمان، گذشته باقاعده و a gente",
+      lines: [
+        { sp: "André", pt: "Estou procurando um apartamento perto do centro, mas tudo está muito caro.", fa: "دنبال آپارتمانی نزدیک مرکز شهر هستم، اما همه چیز خیلی گران است." },
+        { sp: "Sofia", pt: "Ontem a gente visitou um apartamento claro e barato num bairro tranquilo.", fa: "دیروز ما از یک آپارتمان نورگیر و ارزان در یک محله آرام بازدید کردیم." },
+        { sp: "André", pt: "E vocês já compraram os móveis?", fa: "و شما مبلمان را خریدید؟" },
+        { sp: "Sofia", pt: "Sim! Preciso de uma poltrona nova, mas o sofá foi um negócio da China!", fa: "بله! به یک مبل راحتی نو نیاز دارم، اما کاناپه معامله فوق‌العاده‌ای بود!" }
+      ],
+      questions: [
+        { q: "«Um negócio da China!» یعنی چه؟", opts: ["سفر به چین", "یک معامله عالی و سودآور", "آپارتمان گران", "مشکل بزرگ"], ans: 1, exp: "این اصطلاح در درس ۴ برای تعریف یک خرید/معامله عالی می‌آید." },
+        { q: "در جمله «a gente visitou»، چرا فعل به صورت visitou آمده؟", opts: ["چون ما همیشه جمع است", "چون بعد از a gente فعل مثل ele/ela صرف می‌شود", "چون زمان آینده است", "چون غلط املایی است"], ans: 1, exp: "a gente همیشه با فعل سوم‌شخص مفرد می‌آید." },
+        { q: "سوفیا به چه چیزی نیاز دارد؟", opts: ["uma poltrona nova", "um carro", "um jornal", "um cardápio"], ans: 0, exp: "Preciso de uma poltrona nova." }
+      ]
+    },
+    {
+      u: 3,
+      title: "Um Almoço Bem Brasileiro",
+      subtitle: "داستان درس ۳: رستوران، SER × ESTAR و زمان‌بندی غذا",
+      lines: [
+        { sp: "Garçom", pt: "Boa tarde! Aqui está o cardápio. Hoje a feijoada está deliciosa!", fa: "عصر بخیر! این منو است. امروز فیژوادا خیلی خوشمزه است!" },
+        { sp: "Mariana", pt: "Ótimo! Antes de comer, eu quero um suco natural.", fa: "عالیه! قبل از غذا خوردن یک آبمیوه طبیعی می‌خواهم." },
+        { sp: "João", pt: "Eu sempre tomo café depois do almoço. Este restaurante é o meu favorito.", fa: "من همیشه بعد از ناهار قهوه می‌خورم. این رستوران محبوب من است." }
+      ],
+      questions: [
+        { q: "چرا در «a feijoada está deliciosa» از estar استفاده شده؟", opts: ["چون ویژگی موقت/امروز غذا است", "چون غذا برزیلی است", "چون گذشته است", "چون اسم جمع است"], ans: 0, exp: "مزه غذای امروز یا وضعیت موقت ← estar" },
+        { q: "ژوائو چه زمانی قهوه می‌خورد؟", opts: ["قبل از صبحانه", "قبل از ناهار", "بعد از ناهار", "نصف شب"], ans: 2, exp: "depois do almoço = بعد از ناهار" },
+        { q: "«A conta, por favor» یعنی چه؟", opts: ["منو لطفاً", "صورت‌حساب لطفاً", "آب لطفاً", "دسر لطفاً"], ans: 1, exp: "o cardápio = منو، a conta = صورت‌حساب" }
+      ]
+    },
+    {
+      u: 2,
+      title: "Um Dia na Cidade e ao Telefone",
+      subtitle: "داستان درس ۲: حرکت در شهر، تلفن و حال استمراری",
+      lines: [
+        { sp: "Carlos", pt: "Alô, Bia? O que você está fazendo agora?", fa: "الو، بیا؟ الان چیکار می‌کنی؟" },
+        { sp: "Bia", pt: "Estou indo para o centro de metrô. Há uma exposição ótima naquela praça.", fa: "دارم با مترو می‌روم مرکز شهر. یک نمایشگاه عالی در آن میدان هست." },
+        { sp: "Carlos", pt: "Legal! Eu gosto de arte. Vou a pé até lá!", fa: "عالیه! من هنر دوست دارم. پیاده تا آنجا می‌آیم!" }
+      ],
+      questions: [
+        { q: "بیا چطور به مرکز شهر می‌رود؟", opts: ["با مترو (de metrô)", "پیاده (a pé)", "با ماشین (de carro)", "با قطار"], ans: 0, exp: "Estou indo para o centro de metrô." },
+        { q: "کارلوس چطور می‌رود؟", opts: ["با اتوبوس", "با هواپیما", "پیاده (a pé)", "با دوچرخه"], ans: 2, exp: "Vou a pé até lá!" },
+        { q: "معنی «Há uma exposição» چیست؟", opts: ["یک نمایشگاه وجود دارد", "یک نمایشگاه رفت", "نمایشگاه خوبی است", "من نمایشگاه دارم"], ans: 0, exp: "فعل haver (há) به معنی وجود داشتن است." }
+      ]
+    },
+    {
+      u: 1,
+      title: "Primeiros Cumprimentos",
+      subtitle: "داستان درس ۱: احوال‌پرسی و ادغام‌های de و em",
+      lines: [
+        { sp: "Lia", pt: "Oi! Bom dia! Tudo bem? Qual é o seu nome?", fa: "سلام! صبح بخیر! خوبی؟ اسمت چیه؟" },
+        { sp: "Amir", pt: "Tudo ótimo! Sou o Amir, sou do Irã e agora moro na cidade de São Paulo.", fa: "همه چی عالی! من امیر هستم، اهل ایرانم و الان در شهر سائوپائولو زندگی می‌کنم." },
+        { sp: "Lia", pt: "Muito prazer, Amir! A aula de português começa na sala do professor.", fa: "از آشنایی‌ت خوشبختم امیر! کلاس پرتغالی در اتاق استاد شروع می‌شود." }
+      ],
+      questions: [
+        { q: "«sou do Irã» یعنی چه؟", opts: ["در ایران هستم", "اهل ایران هستم", "به ایران می‌روم", "ایران را دوست دارم"], ans: 1, exp: "de + o = do (اهلِ / از)" },
+        { q: "پاسخ مودبانه «Tudo bem?» چیست؟", opts: ["Tchau!", "Tudo ótimo, obrigado!", "Com licença", "Onde mora?"], ans: 1, exp: "Tudo ótimo = همه چیز عالی!" },
+        { q: "ادغام em + a چه می‌شود؟", opts: ["da", "na", "no", "do"], ans: 1, exp: "em + a = na" }
+      ]
+    }
+  ];
+
+  // Quiz Questions (ordered 6 -> 1)
+  const QUIZ_QUESTIONS = [
+    { u: 6, q: "کدام جمله از ضمیر مفعول مستقیم درست برای «o remédio» استفاده کرده است؟", sub: "Onde está o remédio?", opts: ["Eu o comprei.", "Eu a comprei.", "Eu os comprei.", "Eu me comprei."], ans: 0, exp: "«o remédio» مذکر مفرد است پس ضمیر مفعول مستقیم آن «o» می‌شود." },
+    { u: 6, q: "گذشته ساده فعل بی‌قاعده VER برای ضمیر «eu» کدام است؟", sub: "Ontem eu ___ o médico.", opts: ["vejo", "vi", "viu", "veria"], ans: 1, exp: "ver در Pretérito Perfeito: eu vi, você viu, nós vimos, eles viram." },
+    { u: 6, q: "شکل امری (Imperativo) فعل «tomar» برای شما (você) چیست؟", sub: "___ este remédio!", opts: ["Toma!", "Tome!", "Tomo!", "Tomou!"], ans: 1, exp: "افعال -ar در امری مؤدبانه (você) به -e ختم می‌شوند: Tome!" },
+    { u: 6, q: "گذشته ساده فعل «PODER» برای ضمیر «eu» کدام است؟", sub: "Ontem não ___ sair.", opts: ["posso", "pude", "pôde", "podia"], ans: 1, exp: "دقت امتحانی: eu pude (بدون کلاه) و você/ele pôde (با کلاه روی o)." },
+    { u: 5, q: "اصطلاح «Assim não dá!» در درس ۵ به چه معناست؟", sub: "No jornaleiro...", opts: ["خیلی ارزان است", "این‌طوری نمی‌شود!", "من موافقم", "خداحافظ"], ans: 1, exp: "این عبارت برای اعتراض به وضعیت بد یا غیرقابل قبول به کار می‌رود." },
+    { u: 5, q: "گزینه درست برای «سه سال پیش» کدام است؟", sub: "Eu fui a Lisboa ___ três anos.", opts: ["daqui a", "há", "por", "em"], ans: 1, exp: "há + زمان = گذشته (... پیش)، daqui a + زمان = آینده (... دیگر)." },
+    { u: 5, q: "کدام فعل در گذشته ساده برای «eu» برابر با «estive» است؟", sub: "Ontem eu estive em casa.", opts: ["SER", "IR", "ESTAR", "TER"], ans: 2, exp: "ESTAR در گذشته: estive, esteve, estivemos, estiveram." },
+    { u: 5, q: "ادغام حرف اضافه «por + a» چیست؟", sub: "Passei ___ estação.", opts: ["pelo", "pela", "para", "na"], ans: 1, exp: "por + o = pelo و por + a = pela." },
+    { u: 5, q: "گذشته ساده فعل «TER» برای «nós» کدام است؟", sub: "Nós ___ muito trabalho.", opts: ["temos", "tivemos", "tiveram", "fomos"], ans: 1, exp: "TER در گذشته: tive, teve, tivemos, tiveram." },
+    { u: 4, q: "پس از «a gente»، فعل «comprar» در گذشته ساده چطور صرف می‌شود؟", sub: "A gente ___ um apartamento.", opts: ["compramos", "comprei", "comprou", "compraram"], ans: 2, exp: "a gente همیشه فعل مفرد (مثل ele/ela) می‌گیرد: comprou." },
+    { u: 4, q: "کدام گزینه با «preciso» درست است؟", sub: "Eu ___ uma cama nova.", opts: ["preciso", "preciso de", "preciso em", "preciso por"], ans: 1, exp: "قبل از اسم (uma cama) باید حتماً «de» بیاوریم: preciso de." },
+    { u: 4, q: "معنی اصطلاح «Um negócio da China!» چیست؟", sub: "Alugamos barato!", opts: ["جنس چینی", "معامله فوق‌العاده عالی", "آپارتمان کوچک", "خیلی گران"], ans: 1, exp: "اصطلاح معروف درس ۴ به معنی یک خرید یا معامله عالی است." },
+    { u: 4, q: "گذشته ساده فعل باقاعده «comer» برای «eu» کدام است؟", sub: "Ontem eu ___ bem.", opts: ["como", "comeu", "comi", "comemos"], ans: 2, exp: "پایان افعال باقاعده -er در گذشته برای eu به -i ختم می‌شود." },
+    { u: 3, q: "کدام گزینه جای خالی را درست پر می‌کند؟ (حالت موقت غذا)", sub: "A feijoada ___ fria hoje!", opts: ["é", "está", "ser", "há"], ans: 1, exp: "دمای غذا یا طعم امروز یک وضعیت موقت است ← estar." },
+    { u: 3, q: "جمع کلمه «o garçom» کدام است؟", sub: "Plural em português:", opts: ["os garçoms", "os garçons", "os garçomes", "os garções"], ans: 1, exp: "کلمات ختم به -m در حالت جمع به -ns تبدیل می‌شوند." },
+    { u: 3, q: "«بعد از ناهار» به پرتغالی چه می‌شود؟", sub: "___ eu tomo café.", opts: ["Antes do almoço", "Depois do almoço", "No almoço", "Com o almoço"], ans: 1, exp: "depois de + o = depois do." },
+    { u: 2, q: "برای بیان «وجود داشتن» در جمله زیر کدام فعل درست است؟", sub: "___ um banco perto daqui.", opts: ["Tem (همیشه جمع)", "Há", "É", "Faz"], ans: 1, exp: "فعل haver (شکل há) برای بیان «وجود دارد» به کار می‌رود." },
+    { u: 2, q: "جمله درست با «gostar» کدام است؟", sub: "Eu ___ música brasileira.", opts: ["gosto", "gosto em", "gosto de", "gosto a"], ans: 2, exp: "gostar همیشه همراه با حرف اضافه de است." },
+    { u: 2, q: "چطور می‌گوییم «پیاده به خانه می‌روم»؟", sub: "Vou para casa ___.", opts: ["de pé", "a pé", "no pé", "em pé"], ans: 1, exp: "وسایل نقلیه با de (de ônibus)، ولی پیاده با a (a pé) می‌آید." },
+    { u: 1, q: "ادغام «em + o» کدام است؟", sub: "Moro ___ Brasil.", opts: ["do", "no", "na", "ao"], ans: 1, exp: "em + o = no، em + a = na." },
+    { u: 1, q: "اگر گوینده زن باشد، چگونه تشکر می‌کند؟", sub: "Muito ___!", opts: ["obrigado", "obrigada", "prazer", "licença"], ans: 1, exp: "گوینده مرد می‌گوید obrigado، گوینده زن می‌گوید obrigada." }
+  ];
+
+  // Verb Conjugation Table (Presente + Pretérito Perfeito Simples)
+  const VERB_DATA = [
+    { inf: "SER / IR", fa: "بودن / رفتن", irr: true, tense: "past", label: "Pretérito Perfeito", eu: "fui", ele: "foi", nos: "fomos", eles: "foram", hint: "در گذشته ساده هر دو فعل دقیقاً یکی هستند!" },
+    { inf: "ESTAR", fa: "بودن (موقت)", irr: true, tense: "past", label: "Pretérito Perfeito", eu: "estive", ele: "esteve", nos: "estivemos", eles: "estiveram", hint: "ریشه تغییر می‌کند به estiv-" },
+    { inf: "TER", fa: "داشتن", irr: true, tense: "past", label: "Pretérito Perfeito", eu: "tive", ele: "teve", nos: "tivemos", eles: "tiveram", hint: "ریشه تغییر می‌کند به tiv-" },
+    { inf: "VER", fa: "دیدن", irr: true, tense: "past", label: "Pretérito Perfeito", eu: "vi", ele: "viu", nos: "vimos", eles: "viram", hint: "کوتاه و بسیار پرکاربرد در درس ۶" },
+    { inf: "QUERER", fa: "خواستن", irr: true, tense: "past", label: "Pretérito Perfeito", eu: "quis", ele: "quis", nos: "quisemos", eles: "quiseram", hint: "توجه: eu و ele هر دو quis هستند!" },
+    { inf: "PODER", fa: "توانستن", irr: true, tense: "past", label: "Pretérito Perfeito", eu: "pude", ele: "pôde", nos: "pudemos", eles: "puderam", hint: "توجه به کلاه در pôde برای ele/você" },
+    { inf: "LER", fa: "خواندن", irr: true, tense: "past", label: "Pretérito Perfeito", eu: "li", ele: "leu", nos: "lemos", eles: "leram", hint: "از افعال مهم درس ۴" },
+    { inf: "FALAR (-AR)", fa: "صحبت کردن", irr: false, tense: "past", label: "Pretérito Perfeito", eu: "falei", ele: "falou", nos: "falamos", eles: "falaram", hint: "الگوی باقاعده -ar در گذشته" },
+    { inf: "COMER (-ER)", fa: "خوردن", irr: false, tense: "past", label: "Pretérito Perfeito", eu: "comi", ele: "comeu", nos: "comemos", eles: "comeram", hint: "الگوی باقاعده -er در گذشته" },
+    { inf: "ABRIR (-IR)", fa: "باز کردن", irr: false, tense: "past", label: "Pretérito Perfeito", eu: "abri", ele: "abriu", nos: "abrimos", eles: "abriram", hint: "الگوی باقاعده -ir در گذشته" },
+    { inf: "VER", fa: "دیدن", irr: true, tense: "present", label: "Presente", eu: "vejo", ele: "vê", nos: "vemos", eles: "veem", hint: "حال ساده بی‌قاعده درس ۶" },
+    { inf: "PODER", fa: "توانستن", irr: true, tense: "present", label: "Presente", eu: "posso", ele: "pode", nos: "podemos", eles: "podem", hint: "eu posso! بی‌قاعده درس ۶" },
+    { inf: "QUERER", fa: "خواستن", irr: true, tense: "present", label: "Presente", eu: "quero", ele: "quer", nos: "queremos", eles: "querem", hint: "ele quer بدون e آخر" },
+    { inf: "IR", fa: "رفتن", irr: true, tense: "present", label: "Presente", eu: "vou", ele: "vai", nos: "vamos", eles: "vão", hint: "مهم‌ترین فعل حرکتی درس ۲" },
+    { inf: "TER", fa: "داشتن", irr: true, tense: "present", label: "Presente", eu: "tenho", ele: "tem", nos: "temos", eles: "têm", hint: "جمع têm دارای علامت ^ است" }
+  ];
+
+  // ===== STATE =====
+  const DEFAULT_STATE = {
+    xp: 0,
+    streak: 0,
+    hearts: 5,
+    sound: true,
+    knownFlash: [],
+    hardFlash: [],
+    solvedSentences: [],
+    correctQuizIds: [],
+    storyCorrect: [],
+    verbCorrectCount: 0
+  };
+  let state = { ...DEFAULT_STATE };
+  try {
+    const saved = localStorage.getItem("fle_pt_state_v1");
+    if (saved) state = { ...DEFAULT_STATE, ...JSON.parse(saved) };
+  } catch (_) {}
+
+  function saveState() {
+    try { localStorage.setItem("fle_pt_state_v1", JSON.stringify(state)); } catch (_) {}
+    updateHUD();
+  }
+
+  // ===== SOUND (Web Audio API) & SPEECH (pt-BR) =====
+  let audioCtx = null;
+  function playTone(type) {
+    if (!state.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      if (type === "ok") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523, now);
+        osc.frequency.setValueAtTime(659, now + 0.08);
+        osc.frequency.setValueAtTime(784, now + 0.16);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.start(now); osc.stop(now + 0.36);
+      } else if (type === "bad") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(160, now + 0.18);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now); osc.stop(now + 0.26);
+      } else {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(480, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.start(now); osc.stop(now + 0.09);
+      }
+    } catch (_) {}
+  }
+
+  function speakPT(text) {
+    if (!("speechSynthesis" in window)) { showToast("مرورگر از تلفظ صوتی پشتیبانی نمی‌کند."); return; }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "pt-BR";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function fireConfetti() {
+    if (typeof confetti === "function") {
+      confetti({ particleCount: 70, spread: 68, origin: { y: 0.65 }, colors: ["#009c3b", "#ffdf00", "#002776", "#ff5c39"] });
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function showModal(emoji, title, text) {
+    document.getElementById("modalEmoji").textContent = emoji;
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalText").textContent = text;
+    document.getElementById("resultModal").classList.add("show");
+  }
+  document.getElementById("modalCloseBtn").addEventListener("click", () => {
+    document.getElementById("resultModal").classList.remove("show");
+  });
+
+  function awardXP(amount, msg) {
+    state.xp += amount;
+    state.streak += 1;
+    saveState();
+    playTone("ok");
+    if (msg) showToast(msg);
+  }
+
+  function penalize() {
+    state.streak = 0;
+    if (state.hearts > 1) state.hearts -= 1;
+    saveState();
+    playTone("bad");
+  }
+
+  function getLevelLabel(xp) {
+    if (xp >= 800) return "سطح ۵: استاد امتحان 🏆";
+    if (xp >= 500) return "سطح ۴: برزیلی‌حرف‌زن 🦜";
+    if (xp >= 280) return "سطح ۳: مسافر ریو 🌴";
+    if (xp >= 120) return "سطح ۲: جویای زبان 📘";
+    return "سطح ۱: مبتدی 🌱";
+  }
+
+  function computeReadiness() {
+    const total = FLASHCARDS.length + SENTENCES.length + QUIZ_QUESTIONS.length + 12;
+    const done =
+      state.knownFlash.length +
+      state.solvedSentences.length +
+      state.correctQuizIds.length +
+      Math.min(12, state.verbCorrectCount);
+    return Math.min(100, Math.round((done / total) * 100));
+  }
+
+  function updateHUD() {
+    document.getElementById("hudLevel").textContent = getLevelLabel(state.xp);
+    document.getElementById("hudXp").textContent = `⭐ ${state.xp} XP`;
+    document.getElementById("hudStreak").textContent = `🔥 ${state.streak}`;
+    document.getElementById("hudHearts").textContent = "❤️".repeat(Math.max(1, state.hearts));
+    document.getElementById("soundToggle").textContent = state.sound ? "🔊" : "🔇";
+
+    const pct = computeReadiness();
+    document.getElementById("readinessPct").textContent = `${pct}%`;
+    document.getElementById("readinessBar").style.width = `${pct}%`;
+    document.getElementById("statFlash").textContent = state.knownFlash.length;
+    document.getElementById("statSentences").textContent = state.solvedSentences.length;
+    document.getElementById("statQuizzes").textContent = state.correctQuizIds.length + state.verbCorrectCount;
+    renderUnitGrid();
+  }
+
+  // ===== NAVIGATION =====
+  let activeTab = "home";
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tab}`));
+    playTone("click");
+    if (tab === "study") renderStudy();
+    if (tab === "flashcards") renderFlashcard();
+    if (tab === "builder") renderBuilder();
+    if (tab === "stories") renderStory();
+    if (tab === "quiz") renderQuizQuestion();
+    if (tab === "verbs") renderVerbTable();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.getElementById("navTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".nav-tab");
+    if (btn) switchTab(btn.dataset.tab);
+  });
+  document.getElementById("brandHome").addEventListener("click", () => switchTab("home"));
+  document.getElementById("soundToggle").addEventListener("click", () => {
+    state.sound = !state.sound;
+    saveState();
+    showToast(state.sound ? "صدا فعال شد 🔊" : "صدا قطع شد 🔇");
+  });
+  document.getElementById("btnStartU6Quiz").addEventListener("click", () => {
+    quizFilter = 6; startQuiz(); switchTab("quiz");
+  });
+  document.getElementById("btnStartVerbs").addEventListener("click", () => switchTab("verbs"));
+  document.getElementById("btnResetProgress").addEventListener("click", () => {
+    state = { ...DEFAULT_STATE };
+    saveState();
+    showToast("پیشرفت بازی از نو شروع شد.");
+  });
+
+  // ===== HELPER: UNIT RIBBON (Always 6 -> 1) =====
+  function buildUnitRibbon(containerId, currentVal, includeAll, onSelect) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = `<span class="unit-ribbon-label">ترتیب مطالعه (آخر به اول):</span>`;
+    if (includeAll) {
+      const allBtn = document.createElement("button");
+      allBtn.className = `unit-pill ${currentVal === "all" ? "active" : ""}`;
+      allBtn.textContent = "همه (۶←۱)";
+      allBtn.addEventListener("click", () => onSelect("all"));
+      el.appendChild(allBtn);
+    }
+    UNIT_ORDER.forEach(n => {
+      const b = document.createElement("button");
+      b.className = `unit-pill ${currentVal === n ? "active" : ""}`;
+      b.textContent = `درس ${n}`;
+      b.addEventListener("click", () => onSelect(n));
+      el.appendChild(b);
+    });
+  }
+
+  // ===== HOME GRID =====
+  function renderUnitGrid() {
+    const grid = document.getElementById("unitGrid");
+    grid.innerHTML = "";
+    UNITS.forEach(u => {
+      const fTotal = FLASHCARDS.filter(f => f.u === u.num).length;
+      const fDone = FLASHCARDS.filter(f => f.u === u.num && state.knownFlash.includes(f.id)).length;
+      const qTotal = QUIZ_QUESTIONS.filter((q, idx) => q.u === u.num).length;
+      const qDone = QUIZ_QUESTIONS.filter((q, idx) => q.u === u.num && state.correctQuizIds.includes(idx)).length;
+      const pct = Math.round(((fDone + qDone) / Math.max(1, fTotal + qTotal)) * 100);
+
+      const card = document.createElement("div");
+      card.className = "unit-card";
+      card.style.setProperty("--accent", u.accent);
+      card.style.setProperty("--accent-soft", u.accentSoft);
+      card.innerHTML = `
+        <div class="unit-card-top">
+          <span class="unit-badge">اولویت ${7 - u.num} · درس ${u.num}</span>
+          <span class="unit-icon">${u.icon}</span>
+        </div>
+        <div>
+          <div class="unit-title-pt ltr">Unidade ${u.num}: ${u.pt}</div>
+          <div class="unit-title-fa">${u.fa}</div>
+        </div>
+        <div class="tag-row">${u.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px;">
+            <span>پیشرفت درس ${u.num}</span><span>${pct}%</span>
+          </div>
+          <div class="progress-track light" style="height:7px;margin:0;">
+            <div class="progress-fill green" style="width:${pct}%"></div>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <button class="btn btn-outline btn-sm" data-act="study">📖 مرور درس</button>
+          <button class="btn btn-outline btn-sm" data-act="flash">🃏 فلش‌کارت</button>
+          <button class="btn btn-outline btn-sm" data-act="story">📚 داستان</button>
+          <button class="btn btn-green btn-sm" data-act="quiz">⚡ آزمون</button>
+        </div>
+      `;
+      card.querySelector('[data-act="study"]').addEventListener("click", () => { studyUnit = u.num; switchTab("study"); });
+      card.querySelector('[data-act="flash"]').addEventListener("click", () => { flashUnit = u.num; rebuildFlashQueue(); switchTab("flashcards"); });
+      card.querySelector('[data-act="story"]').addEventListener("click", () => { storyUnit = u.num; switchTab("stories"); });
+      card.querySelector('[data-act="quiz"]').addEventListener("click", () => { quizFilter = u.num; startQuiz(); switchTab("quiz"); });
+      grid.appendChild(card);
+    });
+  }
+
+  // ===== STUDY REVIEW =====
+  let studyUnit = 6;
+  let studySub = "vocab";
+  function renderStudy() {
+    buildUnitRibbon("studyUnitRibbon", studyUnit, false, (n) => { studyUnit = n; renderStudy(); });
+    const u = UNITS.find(x => x.num === studyUnit);
+    document.getElementById("studyTitle").textContent = `درس ${u.num}: ${u.fa}`;
+    document.getElementById("studySubtitle").textContent = `Unidade ${u.num} — ${u.pt}`;
+    document.querySelectorAll("#studySubTabs .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.sub === studySub));
+
+    const area = document.getElementById("studyContent");
+    if (studySub === "vocab") {
+      area.innerHTML = `<div class="vocab-grid">${u.vocab.map((v, i) => `
+        <div class="vocab-item">
+          <div>
+            <div class="vocab-pt ltr">${v.pt}</div>
+            <div class="vocab-fa">${v.fa}</div>
+            <div class="vocab-note">${v.note}</div>
+          </div>
+          <button class="audio-btn" data-speak="${v.pt.replace(/"/g, "&quot;")}" title="تلفظ">🔊</button>
+        </div>`).join("")}</div>`;
+    } else if (studySub === "phrases") {
+      area.innerHTML = u.phrases.map(p => `
+        <div class="phrase-card">
+          <div>
+            <div class="vocab-pt ltr" style="font-size:15.5px;">${p.pt}</div>
+            <div class="vocab-fa">${p.fa}</div>
+          </div>
+          <button class="audio-btn" data-speak="${p.pt.replace(/"/g, "&quot;")}" title="تلفظ">🔊</button>
+        </div>`).join("");
+    } else {
+      area.innerHTML = u.grammar.map(g => `
+        <div class="grammar-box">
+          <h4>📌 ${g.title}</h4>
+          <p>${g.body}</p>
+          <ul>${g.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+          <div class="grammar-example ltr"><strong>Ex:</strong> ${g.example}</div>
+        </div>`).join("");
+    }
+    area.querySelectorAll("[data-speak]").forEach(btn => btn.addEventListener("click", () => speakPT(btn.dataset.speak)));
+  }
+  document.getElementById("studySubTabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".sub-tab");
+    if (b && b.dataset.sub) { studySub = b.dataset.sub; renderStudy(); }
+  });
+  document.getElementById("studyToFlashBtn").addEventListener("click", () => {
+    flashUnit = studyUnit; rebuildFlashQueue(); switchTab("flashcards");
+  });
+
+  // ===== FLASHCARDS =====
+  let flashUnit = 6;
+  let flashCat = "all";
+  let onlyHard = false;
+  let flashQueue = [];
+  let flashIdx = 0;
+
+  function rebuildFlashQueue() {
+    flashQueue = FLASHCARDS.filter(c => {
+      const okU = flashUnit === "all" || c.u === flashUnit;
+      const okC = flashCat === "all" || c.cat === flashCat;
+      const okH = !onlyHard || state.hardFlash.includes(c.id);
+      return okU && okC && okH;
+    });
+    if (flashQueue.length === 0) {
+      onlyHard = false;
+      document.getElementById("btnOnlyHard").classList.remove("active");
+      flashQueue = FLASHCARDS.filter(c => (flashUnit === "all" || c.u === flashUnit) && (flashCat === "all" || c.cat === flashCat));
+    }
+    flashIdx = 0;
+  }
+
+  function renderFlashcard() {
+    buildUnitRibbon("flashUnitRibbon", flashUnit, true, (n) => { flashUnit = n; rebuildFlashQueue(); renderFlashcard(); });
+    if (flashQueue.length === 0) rebuildFlashQueue();
+    const card = document.getElementById("flashcard");
+    card.classList.remove("flipped");
+    const c = flashQueue[flashIdx % flashQueue.length];
+    const catMap = { vocab: "واژگان", phrase: "اصطلاحات و جملات", verb: "افعال و صرف" };
+    document.getElementById("fcUnitBadge").textContent = `درس ${c.u}`;
+    document.getElementById("fcPt").textContent = c.pt;
+    document.getElementById("fcCatBadge").textContent = catMap[c.cat] || c.cat;
+    document.getElementById("fcFa").textContent = c.fa;
+    document.getElementById("fcExPt").textContent = c.exPt;
+    document.getElementById("fcExFa").textContent = c.exFa;
+    document.getElementById("flashCounter").textContent = `${flashIdx + 1} / ${flashQueue.length}`;
+    document.getElementById("flashBar").style.width = `${Math.round(((flashIdx + 1) / flashQueue.length) * 100)}%`;
+    document.getElementById("fcAudioBtn").onclick = (e) => { e.stopPropagation(); speakPT(c.pt.replace(/\(.*?\)/g, "")); };
+    document.getElementById("fcBackAudioBtn").onclick = (e) => { e.stopPropagation(); speakPT(c.exPt); };
+  }
+
+  document.getElementById("flashcard").addEventListener("click", () => {
+    document.getElementById("flashcard").classList.toggle("flipped");
+    playTone("click");
+  });
+  document.querySelectorAll('[data-fcat]').forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll('[data-fcat]').forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      flashCat = b.dataset.fcat;
+      rebuildFlashQueue();
+      renderFlashcard();
+    });
+  });
+  document.getElementById("btnOnlyHard").addEventListener("click", (e) => {
+    onlyHard = !onlyHard;
+    e.currentTarget.classList.toggle("active", onlyHard);
+    if (onlyHard && state.hardFlash.length === 0) {
+      onlyHard = false;
+      e.currentTarget.classList.remove("active");
+      showToast("هنوز کارتی در لیست مرور دوباره نداری!");
+      return;
+    }
+    rebuildFlashQueue();
+    renderFlashcard();
+  });
+  document.getElementById("fcKnowBtn").addEventListener("click", () => {
+    const c = flashQueue[flashIdx];
+    const first = !state.knownFlash.includes(c.id);
+    if (first) state.knownFlash.push(c.id);
+    state.hardFlash = state.hardFlash.filter(id => id !== c.id);
+    awardXP(first ? 10 : 3, first ? "عالی! +10 XP 🎉" : "مرور عالی! +3 XP");
+    flashIdx = (flashIdx + 1) % flashQueue.length;
+    renderFlashcard();
+  });
+  document.getElementById("fcReviewBtn").addEventListener("click", () => {
+    const c = flashQueue[flashIdx];
+    if (!state.hardFlash.includes(c.id)) state.hardFlash.push(c.id);
+    saveState();
+    showToast("به لیست مرور دوباره اضافه شد.");
+    flashIdx = (flashIdx + 1) % flashQueue.length;
+    renderFlashcard();
+  });
+  document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+    flashQueue.sort(() => Math.random() - 0.5);
+    flashIdx = 0;
+    renderFlashcard();
+    showToast("کارت‌ها بُر خوردند! 🔀");
+  });
+
+  // ===== SENTENCE BUILDER =====
+  let builderUnit = "all";
+  let sbList = [...SENTENCES];
+  let sbIdx = 0;
+  let sbPlaced = [];
+  let sbBank = [];
+
+  function rebuildSbList() {
+    sbList = builderUnit === "all" ? [...SENTENCES] : SENTENCES.filter(s => s.u === builderUnit);
+    sbIdx = 0;
+    loadSentence();
+  }
+  function loadSentence() {
+    const s = sbList[sbIdx % sbList.length];
+    sbPlaced = [];
+    sbBank = s.words.map((w, i) => ({ id: i, w })).sort(() => Math.random() - 0.5);
+    document.getElementById("sbUnitBadge").textContent = `درس ${s.u}`;
+    document.getElementById("sbCounter").textContent = `${sbIdx + 1} / ${sbList.length}`;
+    document.getElementById("sbPrompt").textContent = s.fa;
+    const h = document.getElementById("sbHintText");
+    h.style.display = "none";
+    h.textContent = `💡 راهنما: ${s.hint}`;
+    document.getElementById("sbFeedback").className = "feedback";
+    renderSbTiles();
+  }
+  function renderSbTiles() {
+    const dz = document.getElementById("sbDropzone");
+    const bk = document.getElementById("sbBank");
+    dz.innerHTML = sbPlaced.length === 0 ? `<span style="color:#94a3b8;font-size:13px;">کلمات را به ترتیب از بانک پایین انتخاب کن...</span>` : "";
+    sbPlaced.forEach((item, pos) => {
+      const btn = document.createElement("button");
+      btn.className = "word-tile placed";
+      btn.textContent = item.w;
+      btn.addEventListener("click", () => {
+        sbPlaced.splice(pos, 1);
+        sbBank.push(item);
+        playTone("click");
+        renderSbTiles();
+      });
+      dz.appendChild(btn);
+    });
+    bk.innerHTML = "";
+    sbBank.forEach((item, pos) => {
+      const btn = document.createElement("button");
+      btn.className = "word-tile";
+      btn.textContent = item.w;
+      btn.addEventListener("click", () => {
+        sbBank.splice(pos, 1);
+        sbPlaced.push(item);
+        playTone("click");
+        renderSbTiles();
+      });
+      bk.appendChild(btn);
+    });
+  }
+  function renderBuilder() {
+    buildUnitRibbon("builderUnitRibbon", builderUnit, true, (n) => { builderUnit = n; rebuildSbList(); renderBuilder(); });
+    if (sbBank.length === 0 && sbPlaced.length === 0) loadSentence();
+  }
+  document.getElementById("sbClearBtn").addEventListener("click", () => { loadSentence(); });
+  document.getElementById("sbHintBtn").addEventListener("click", () => {
+    const h = document.getElementById("sbHintText");
+    h.style.display = h.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("sbAudioBtn").addEventListener("click", () => {
+    speakPT(sbList[sbIdx % sbList.length].words.join(" "));
+  });
+  document.getElementById("sbCheckBtn").addEventListener("click", () => {
+    const s = sbList[sbIdx % sbList.length];
+    const target = s.words.join(" ");
+    const guess = sbPlaced.map(x => x.w).join(" ");
+    const fb = document.getElementById("sbFeedback");
+    if (guess === target) {
+      fb.className = "feedback show ok";
+      fb.innerHTML = `🎉 کاملاً درست! <span class="ltr"><strong>${target}</strong></span> (+15 XP)`;
+      if (!state.solvedSentences.includes(target)) state.solvedSentences.push(target);
+      awardXP(15, "جمله‌سازی بی‌نقص! +15 XP");
+      fireConfetti();
+    } else {
+      fb.className = "feedback show bad";
+      fb.innerHTML = `❌ هنوز کامل درست نیست. ترتیب صحیح: <span class="ltr"><strong>${target}</strong></span>`;
+      penalize();
+    }
+  });
+  document.getElementById("sbNextBtn").addEventListener("click", () => {
+    sbIdx = (sbIdx + 1) % sbList.length;
+    loadSentence();
+  });
+
+  // ===== STORIES =====
+  let storyUnit = 6;
+  let showStoryFa = true;
+  function renderStory() {
+    buildUnitRibbon("storyUnitRibbon", storyUnit, false, (n) => { storyUnit = n; renderStory(); });
+    const st = STORIES.find(x => x.u === storyUnit) || STORIES[0];
+    document.getElementById("storyTitle").textContent = st.title;
+    document.getElementById("storySubtitle").textContent = st.subtitle;
+    document.getElementById("storyBody").innerHTML = st.lines.map(l => `
+      <div class="story-line">
+        <div class="story-pt ltr">
+          <span class="story-speaker">${l.sp}</span>${l.pt}
+          <button class="audio-btn" style="display:inline-grid;width:28px;height:28px;font-size:13px;margin-left:6px;vertical-align:middle;" data-speak="${l.pt.replace(/"/g, "&quot;")}">🔊</button>
+        </div>
+        ${showStoryFa ? `<div class="story-fa">${l.fa}</div>` : ""}
+      </div>`).join("");
+    document.getElementById("storyBody").querySelectorAll("[data-speak]").forEach(b => b.addEventListener("click", () => speakPT(b.dataset.speak)));
+
+    const qArea = document.getElementById("storyQuizArea");
+    qArea.innerHTML = "";
+    st.questions.forEach((item, qi) => {
+      const box = document.createElement("div");
+      box.style.marginBottom = "16px";
+      box.innerHTML = `<div style="font-weight:800;font-size:14.5px;margin-bottom:8px;">${qi + 1}. ${item.q}</div>`;
+      const og = document.createElement("div");
+      og.className = "option-grid";
+      const fb = document.createElement("div");
+      fb.className = "feedback";
+      item.opts.forEach((opt, oi) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = opt;
+        b.addEventListener("click", () => {
+          og.querySelectorAll(".opt-btn").forEach(x => x.disabled = true);
+          if (oi === item.ans) {
+            b.classList.add("correct");
+            fb.className = "feedback show ok";
+            fb.textContent = `✅ درست است! (${item.exp})`;
+            awardXP(12, "پاسخ درست داستان! +12 XP");
+          } else {
+            b.classList.add("wrong");
+            og.children[item.ans].classList.add("correct");
+            fb.className = "feedback show bad";
+            fb.textContent = `❌ پاسخ درست: ${item.opts[item.ans]} (${item.exp})`;
+            penalize();
+          }
+        });
+        og.appendChild(b);
+      });
+      box.appendChild(og);
+      box.appendChild(fb);
+      qArea.appendChild(box);
+    });
+  }
+  document.getElementById("storyToggleFa").addEventListener("click", () => { showStoryFa = !showStoryFa; renderStory(); });
+  document.getElementById("storyReadAllBtn").addEventListener("click", () => {
+    const st = STORIES.find(x => x.u === storyUnit) || STORIES[0];
+    speakPT(st.lines.map(l => l.pt).join(". "));
+  });
+
+  // ===== QUIZ ARENA =====
+  let quizFilter = "all";
+  let qList = [];
+  let qPos = 0;
+  let qScore = 0;
+
+  function startQuiz() {
+    qList = QUIZ_QUESTIONS
+      .map((item, globalIdx) => ({ ...item, globalIdx }))
+      .filter(item => quizFilter === "all" || item.u === quizFilter);
+    qPos = 0;
+    qScore = 0;
+    renderQuizQuestion();
+  }
+  function renderQuizQuestion() {
+    buildUnitRibbon("quizUnitRibbon", quizFilter, true, (n) => { quizFilter = n; startQuiz(); });
+    if (qList.length === 0) startQuiz();
+    const item = qList[qPos];
+    document.getElementById("qzUnitBadge").textContent = `درس ${item.u}`;
+    document.getElementById("qzScoreTag").textContent = `امتیاز: ${qScore}`;
+    document.getElementById("qzCounter").textContent = `سؤال ${qPos + 1} از ${qList.length}`;
+    document.getElementById("qzBar").style.width = `${Math.round(((qPos + 1) / qList.length) * 100)}%`;
+    document.getElementById("qzQuestion").textContent = item.q;
+    document.getElementById("qzSub").textContent = item.sub;
+    document.getElementById("qzFeedback").className = "feedback";
+    document.getElementById("qzNextBtn").style.display = "none";
+
+    const og = document.getElementById("qzOptions");
+    og.innerHTML = "";
+    item.opts.forEach((opt, oi) => {
+      const b = document.createElement("button");
+      b.className = "opt-btn";
+      b.textContent = opt;
+      b.addEventListener("click", () => {
+        og.querySelectorAll(".opt-btn").forEach(x => x.disabled = true);
+        const fb = document.getElementById("qzFeedback");
+        if (oi === item.ans) {
+          b.classList.add("correct");
+          qScore += 1;
+          document.getElementById("qzScoreTag").textContent = `امتیاز: ${qScore}`;
+          fb.className = "feedback show ok";
+          fb.textContent = `✅ عالی! ${item.exp} (+15 XP)`;
+          if (!state.correctQuizIds.includes(item.globalIdx)) state.correctQuizIds.push(item.globalIdx);
+          awardXP(15);
+        } else {
+          b.classList.add("wrong");
+          og.children[item.ans].classList.add("correct");
+          fb.className = "feedback show bad";
+          fb.textContent = `❌ پاسخ درست: ${item.opts[item.ans]} — ${item.exp}`;
+          penalize();
+        }
+        document.getElementById("qzNextBtn").style.display = "inline-flex";
+      });
+      og.appendChild(b);
+    });
+  }
+  document.getElementById("qzNextBtn").addEventListener("click", () => {
+    if (qPos + 1 < qList.length) {
+      qPos += 1;
+      renderQuizQuestion();
+    } else {
+      const pct = Math.round((qScore / qList.length) * 100);
+      if (pct >= 80) fireConfetti();
+      showModal(
+        pct >= 80 ? "🏆" : pct >= 55 ? "👏" : "💪",
+        pct >= 80 ? "نمره عالی گرفتی!" : pct >= 55 ? "خوب بود، یکم دیگه!" : "نیاز به مرور بیشتر",
+        `نتیجه آزمون: ${qScore} از ${qList.length} (${pct}%). به تمرین ادامه بده تا ۱۰۰٪ آماده بشی!`
+      );
+      startQuiz();
+    }
+  });
+  document.getElementById("qzRestartBtn").addEventListener("click", () => startQuiz());
+
+  // ===== VERB ARENA (IRREGULAR & PRETÉRITO PERFEITO) =====
+  let verbTenseFilter = "all";
+  let verbCombo = 0;
+  let currentVerbQ = null;
+
+  function renderVerbTable() {
+    const tbody = document.getElementById("verbTableBody");
+    tbody.innerHTML = VERB_DATA.map(v => `
+      <tr>
+        <td class="verb-inf ltr">${v.inf}</td>
+        <td>${v.fa}</td>
+        <td>${v.irr ? `<span class="verb-irr-badge">بی‌قاعده</span>` : `<span class="verb-reg-badge">باقاعده</span>`}</td>
+        <td style="font-size:12px;font-weight:700;color:var(--muted);">${v.label}</td>
+        <td class="ltr"><strong>${v.eu}</strong></td>
+        <td class="ltr">${v.ele}</td>
+        <td class="ltr">${v.nos}</td>
+        <td class="ltr">${v.eles}</td>
+        <td><button class="audio-btn" style="margin:0 auto;width:30px;height:30px;font-size:13px;" data-speak="${v.eu}, ${v.ele}, ${v.nos}, ${v.eles}">🔊</button></td>
+      </tr>`).join("");
+    tbody.querySelectorAll("[data-speak]").forEach(b => b.addEventListener("click", () => speakPT(b.dataset.speak)));
+  }
+
+  function nextVerbDrill() {
+    const pool = VERB_DATA.filter(v => verbTenseFilter === "all" || v.tense === verbTenseFilter);
+    const verb = pool[Math.floor(Math.random() * pool.length)];
+    const pronList = [
+      { key: "eu", label: "eu (من)" },
+      { key: "ele", label: "você / ele / ela / a gente" },
+      { key: "nos", label: "nós (ما)" },
+      { key: "eles", label: "vocês / eles / elas" }
+    ];
+    const p = pronList[Math.floor(Math.random() * pronList.length)];
+    const answer = verb[p.key];
+    const wrongPool = Array.from(new Set(
+      VERB_DATA.flatMap(v => [v.eu, v.ele, v.nos, v.eles]).filter(w => w !== answer)
+    ));
+    const wrongs = [];
+    while (wrongs.length < 3 && wrongPool.length > 0) {
+      const idx = Math.floor(Math.random() * wrongPool.length);
+      wrongs.push(wrongPool.splice(idx, 1)[0]);
+    }
+    const opts = [answer, ...wrongs].sort(() => Math.random() - 0.5);
+    currentVerbQ = { verb, p, answer, opts };
+
+    document.getElementById("vdTenseLabel").textContent = verb.label;
+    document.getElementById("vdVerbInf").textContent = `${verb.inf} (${verb.fa})`;
+    document.getElementById("vdPronoun").textContent = p.label;
+    document.getElementById("vdSentenceHint").textContent = verb.hint;
+    document.getElementById("vdFeedback").className = "feedback";
+    document.getElementById("vdNextBtn").style.display = "none";
+
+    const og = document.getElementById("vdOptions");
+    og.innerHTML = "";
+    opts.forEach(opt => {
+      const b = document.createElement("button");
+      b.className = "opt-btn ltr";
+      b.style.textAlign = "center";
+      b.textContent = opt;
+      b.addEventListener("click", () => {
+        og.querySelectorAll(".opt-btn").forEach(x => x.disabled = true);
+        const fb = document.getElementById("vdFeedback");
+        if (opt === answer) {
+          b.classList.add("correct");
+          verbCombo += 1;
+          state.verbCorrectCount += 1;
+          document.getElementById("verbComboTag").textContent = `🔥 کومبو: ${verbCombo}`;
+          fb.className = "feedback show ok";
+          fb.innerHTML = `✅ آفرین! <span class="ltr"><strong>${p.key} ${answer}</strong></span> (+12 XP)`;
+          awardXP(12);
+          if (verbCombo % 5 === 0) fireConfetti();
+        } else {
+          b.classList.add("wrong");
+          Array.from(og.children).find(x => x.textContent === answer)?.classList.add("correct");
+          verbCombo = 0;
+          document.getElementById("verbComboTag").textContent = `🔥 کومبو: 0`;
+          fb.className = "feedback show bad";
+          fb.innerHTML = `❌ پاسخ درست: <span class="ltr"><strong>${answer}</strong></span> (${verb.hint})`;
+          penalize();
+        }
+        document.getElementById("vdNextBtn").style.display = "inline-flex";
+      });
+      og.appendChild(b);
+    });
+  }
+
+  document.getElementById("verbModeTabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".sub-tab");
+    if (!b) return;
+    document.querySelectorAll("#verbModeTabs .sub-tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    const isDrill = b.dataset.vmode === "drill";
+    document.getElementById("verbDrillPane").style.display = isDrill ? "block" : "none";
+    document.getElementById("verbTablePane").style.display = isDrill ? "none" : "block";
+    if (!isDrill) renderVerbTable();
+  });
+  document.querySelectorAll("[data-vtense]").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("[data-vtense]").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      verbTenseFilter = b.dataset.vtense;
+      nextVerbDrill();
+    });
+  });
+  document.getElementById("vdAudioBtn").addEventListener("click", () => {
+    if (currentVerbQ) speakPT(currentVerbQ.answer);
+  });
+  document.getElementById("vdNextBtn").addEventListener("click", () => nextVerbDrill());
+
+  // ===== INIT =====
+  updateHUD();
+  rebuildFlashQueue();
+  startQuiz();
+  nextVerbDrill();
+})();
+</script>
+</body>
+</html>
